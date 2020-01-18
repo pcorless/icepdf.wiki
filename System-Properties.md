@@ -50,3 +50,26 @@ org.icepdf.core.views.buffersize.horizontal | string | Sets the horizontal ratio
 org.icepdf.core.views.refreshfrequency | integer | Specifies the interval between refreshes of the view buffer when content is being rendered. The default value is 250 milliseconds. | No
 org.icepdf.core.views.dirtytimer.interval | integer | Specifies the interval in which a test for a dirty buffer will be executed and consequently when a repaint will occur. The default value is 5 milliseconds. | No
 org.icepdf.core.annotations.interactive.enabled | boolean | If true, link annotation actions can be activated using the system mouse. Default value is true. | No
+
+Page Decorator Properties | Type | Description | Dynamic
+---------------- | ---- | ----------- | -------	
+org.icepdf.core.views.page.paper.color | string | Default page paper color before PDF content is painted. Default color value is #FFFFFF. | No
+org.icepdf.core.views.page.border.color | string | Default page border color. Default color value is #000000.	 | No
+org.icepdf.core.views.page.shadow.color | string | Default page shadow color. Default color value is #333333.	 | No
+org.icepdf.core.views.background.color | string | Default color value is #808080. | No
+org.icepdf.core.views.page.proxy | boolean | If true the page view component will load and paint the page content using two different theads. If false the page is loaded on the AWT thread. Default value true. | No
+
+Text extraction Properties | Type | Description | Dynamic
+---------------- | ---- | ----------- | -------	
+org.icepdf.core.views.page.text.spaceFraction | integer | Sets the heuristic used to detect if a space should be inserted between two characters. The value is converted to 1/spaceFraction and is multiplied by the average character width. higher values will insert more space and lower values less space. Default value is 3. | No
+
+Text selection Properties | Type | Description | Dynamic
+---------------- | ---- | ----------- | -------	
+org.icepdf.core.views.page.text.selectionColor | string | Sets the color used for text selection painting. Default color value is #0077FF. | No
+org.icepdf.core.views.page.text.highlightColor | string | Sets the color used for search highlight painting. Default color value is #FFF600. | No
+
+Threading Properties | Type | Description | Dynamic
+---------------- | ---- | ----------- | -------	
+org.icepdf.core.library.threadPoolSize | integer | Sets the max number of threads that ICEpdf can use for its common thread pool executor. The common thread pool is used to initial Page content in the Viewer RI. Default value is 3. | No
+org.icepdf.core.library.painterThreadPoolSize | integer | Sets the max number of threads that ICEpdf can use when painting pages in the Viewer RI PageViewComponentImpl. Default value is 1. | No
+org.icepdf.core.library.imageThreadPoolSize | integer | Sets the max number of threads that ICEpdf can use when proxying image loading work during page parsing. Default value is 5. | No
