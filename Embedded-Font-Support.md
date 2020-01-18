@@ -1,0 +1,1 @@
+ICEpdf java.awt.Font when reading system font files for substitution. ICEpdf  by default, disables using java.awt.Font for reading embedded font files, because a malformed font file can crash the JVM. The system property **org.icepdf.core.awtFontLoading=true** can be set to enable java.awt.Font embedded font loading.
