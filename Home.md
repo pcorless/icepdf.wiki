@@ -1,5 +1,3 @@
-Welcome to the icepdf wiki! 
-
 ## Background 
 
 As legend has it the initial implementation of the library came out of Italy and was originally named pdfGo.  At the time there was a popular embedded web browser that had a plug-in API and a need to view PDF documents. One acquisition later pdfGo became ICEpdf and a couple months afterwards the version 1.0.0 was released.    The closed source version of ICEpdf slowly gained adoption but in 2009 a good portion of the library was open source and a small community was built around it... 
