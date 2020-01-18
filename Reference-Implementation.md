@@ -39,7 +39,7 @@ To enable ICEpdf Pro and full PDF font support, install the following:
 
 To add support for JPEG200 images:
 Add the following maven dependencies to your project.
-####Maven
+#### Maven
 ```
 <dependency>
     <groupId>com.github.jai-imageio</groupId>
