@@ -47,12 +47,12 @@ Add the following maven dependencies to your project.
     <version>1.3.0</version>
 </dependency>
 ```
-####Gradle
+#### Gradle
 ```
 compile 'com.github.jai-imageio:jai-imageio-jpeg2000:1.3.0'
 ```
 
-#### Run Viewr
+#### Run Viewer
 ```
 java org.icepdf.core.ri.viewer.Mai**n [option <value>]
 ```
