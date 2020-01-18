@@ -11,3 +11,9 @@ org.icepdf.core.imageReference | scaled | Image proxy implementation but will al
 org.icepdf.core.imageReference | mipmap | Mipmap implementation and image proxy which will create a series of scaled images, displaying the smaller version at small zoom values and the larger image at large zoom values.
 org.icepdf.core.imageReference | smoothScaled | SmoothScaled implementation will scale images slightly via a trilinear scaling process that softens the edges of the image improving readability of most CCITTFax images.
 org.icepdf.core.imageReference | blurred | Blurred implementation slightly blures the image smoothing out some image types and produces output similar to ICEpdf.
+
+### Image Pool
+The Image pool is a Map of the most recently used images. The pools size by default is setup to be 1/4 the heap size. So as the pool grows it will self trim to keep the memory foot print at the specified max. The max pool size can be specified by using the `org.icepdf.core.views.imagePoolSize` system property. The value is specified in MB. For system with a constrained memory foot print the image pool can also be turned off with the property `org.icepdf.core.views.imagePoolEnabled=false`, the default value is true.
+
+### Image Masking
+Image masks are an image that is used to define transparent regions on a parent image. The masking image is often quite a bit larger then the parent image and as a result we scale by default the parent image to match the image mask. The process results in a higher quality image render but also uses significantly more memory. For systems with a constrained memory foot print the system property `org.icepdf.core.imageMaskScale.quality=false` can be used to scale the mask to the size of the smaller parent image and thus save memory but at the cost of image quality.
