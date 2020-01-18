@@ -36,3 +36,17 @@ org.icepdf.core.views.page.annotation.outlineResize.color | string | Specifies t
 Encryption Properties | Type | Description | Dynamic
 ---------------------- | ---- | ----------- | -------
 rg.icepdf.core.security.jceProvider | string | Specifies the classname of the security provider to use for encrypted documents. The provider must be Sun Java JCE 1.2.1 compliant.Default value is **org.bouncycastle.jce.provider.BouncyCastleProvider**. | No
+
+Imaging Properties | Type | Description | Dynamic
+---------------------- | ---- | ----------- | -------
+org.icepdf.core.imageReference | String | sets the default image reference type. Possible values are; 'default', 'scaled' and 'mipmap'. Default value is 'default'. | No
+org.icepdf.core.ccittfax.jai | boolean | If true, JAI will be used to decode CCITTFAX images. Otherwise ICEpdf code will be used to decode CCITTFAX images. Default value is false. | No
+org.icepdf.core.imageProxy | boolean | If true, image will be loaded on as separate thread when the page is initialized. If false the prox will be disabled and images will be loaded on the same thread doing the page parse. Default value is true. | No
+
+Page View Buffer Properties | Type | Description | Dynamic
+---------------- | ---- | ----------- | -------	
+org.icepdf.core.views.buffersize.vertical | string | Sets the vertical ratio that the current viewport height will be multiplied by to create a screen buffer. The default value is 1.0. Using a larger ratio will increase the amount of memory needed by the page view. | No
+org.icepdf.core.views.buffersize.horizontal | string | Sets the horizontal ratio that the current viewport width will be multiplied by to create a screen buffer. The default value is 1.0. Using a larger ratio will increase the amount of memory needed by the page view. | No
+org.icepdf.core.views.refreshfrequency | integer | Specifies the interval between refreshes of the view buffer when content is being rendered. The default value is 250 milliseconds. | No
+org.icepdf.core.views.dirtytimer.interval | integer | Specifies the interval in which a test for a dirty buffer will be executed and consequently when a repaint will occur. The default value is 5 milliseconds. | No
+org.icepdf.core.annotations.interactive.enabled | boolean | If true, link annotation actions can be activated using the system mouse. Default value is true. | No
