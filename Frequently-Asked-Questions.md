@@ -3,7 +3,7 @@
 * [I cannot upload a file, how can I get my issue fixed?](#I-cannot-upload-a-file-how-can-I-get-my-issue-fixed)
 
 # What to do if I previously created a bug with ICEsoft? 
-You can create the issue in the issue track [here](herehttps://github.com/pcorless/icepdf/issues) and we'll do our best to get it resolved.  Make sure to check if the issue is still present before creating a new ticket. 
+You can create the issue in the issue track [here](https://github.com/pcorless/icepdf/issues) and we'll do our best to get it resolved.  Make sure to check if the issue is still present before creating a new ticket. 
 
 # Which versions of java a supported? 
 Officially we support Oracle's JDK 8 but the library can be compiled with OpenJDK all the way up the the latest version.  See comments in the Gradle build scripts if you need support for modules. 
