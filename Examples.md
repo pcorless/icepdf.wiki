@@ -3,8 +3,8 @@
 The examples are simplified applications that demonstrate how to use a specific feature or capability.
 
 ### Annotations
-- Annotations Callback
-- Annotations Creation
+- [Annotations Callback](https://github.com/pcorless/icepdf/tree/master/examples/annotation/callback)
+- [Annotations Creation](icepdf/tree/master/examples/annotation/callback)
 
 ### Page Capture
 - Listening for events
