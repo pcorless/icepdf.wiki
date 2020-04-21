@@ -4,37 +4,37 @@ The examples are simplified applications that demonstrate how to use a specific 
 
 ### Annotations
 - [Annotations Callback](https://github.com/pcorless/icepdf/tree/master/examples/annotation/callback)
-- [Annotations Creation](icepdf/tree/master/examples/annotation/callback)
+- [Annotations Creation](https://github.com/pcorless/icepdf/tree/master/examples/annotation/creation)
 
 ### Page Capture
-- Listening for events
-- PNG Capture
-- Portfolio Capture
-- SVG Capture
-- TIFF Capture
-- Watermark Capture
+- [Listening for events](https://github.com/pcorless/icepdf/tree/master/examples/capture/listener)
+- [PNG Capture](https://github.com/pcorless/icepdf/tree/master/examples/capture/png)
+- [Portfolio Capture](https://github.com/pcorless/icepdf/tree/master/examples/capture/portfolio)
+- [SVG Capture](https://github.com/pcorless/icepdf/tree/master/examples/capture/svg)
+- [TIFF Capture](https://github.com/pcorless/icepdf/tree/master/examples/capture/tiff)
+- [Watermark Capture](https://github.com/pcorless/icepdf/tree/master/examples/capture/watermark)
 
 ### Component Swing/AWT
-- Swing component
+- [Swing component](https://github.com/pcorless/icepdf/tree/master/examples/component)
 
 ### Content Extraction
-- Barcodes
-- Images
-- Metadata
-- Text
+- [Barcodes](https://github.com/pcorless/icepdf/tree/master/examples/extraction/barcode)
+- [Images](https://github.com/pcorless/icepdf/tree/master/examples/extraction/image)
+- [Metadata](https://github.com/pcorless/icepdf/tree/master/examples/extraction/metadata)
+- [Text](https://github.com/pcorless/icepdf/tree/master/examples/extraction/text)
 
 ### JavaFx
-- JavaFX integration
+- [JavaFX integration](https://github.com/pcorless/icepdf/tree/master/examples/javafx)
 
 ### Loading Events
-- loading events
+- [loading events](https://github.com/pcorless/icepdf/tree/master/examples/loadingEvents)
 
 ### Print Services
-- Java Print Services
+- [Java Print Services](https://github.com/pcorless/icepdf/tree/master/examples/printservices)
 
 ### Search 
-- Search Highlight
-- Headless Search
+- [Search Highlight](https://github.com/pcorless/icepdf/tree/master/examples/search/component)
+- [Headless Search](https://github.com/pcorless/icepdf/tree/master/examples/search/headless)
 
 ### Signatures
-- Signature Validation
+- [Signature Validation](https://github.com/pcorless/icepdf/tree/master/examples/signatures)
