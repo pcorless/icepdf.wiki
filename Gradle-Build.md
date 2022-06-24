@@ -5,7 +5,7 @@ Gradle can be used to build the ICEpdf core, viewer and example projects. The pr
 Root project
 ------------------------------------------------------------
 
-Root project 'icepdf-os'
+Root project 'icepdf'
 +--- Project ':core'
 |    \--- Project ':core:core-awt' - ICEpdf core library jar project
 +--- Project ':examples'
