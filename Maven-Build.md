@@ -4,34 +4,34 @@ project looks as follows:
 ------------------------------------------------------
  Reactor Build Order:
 
- ICEpdf OS :: Core :: Core Swing/AWT
- ICEpdf OS :: Core
- ICEpdf OS :: Viewer : Swing/AWT Viewer RI
- ICEpdf OS :: Viewer
- ICEpdf OS :: Examples :: Annotation :: Callback
- ICEpdf OS :: Examples :: Annotation :: Creation
- ICEpdf OS :: Examples :: Annotation
- ICEpdf OS :: Examples :: Capture :: Listener
- ICEpdf OS :: Examples :: Capture :: PNG
- ICEpdf OS :: Examples :: Capture :: Portfolio
- ICEpdf OS :: Examples :: Capture :: TIFF
- ICEpdf OS :: Examples :: Capture :: Watermark
- ICEpdf OS :: Examples :: Capture
- ICEpdf OS :: Examples :: Component Swing/AWT
- ICEpdf OS :: Examples :: Extraction :: Images
- ICEpdf OS :: Examples :: Extraction :: Metadata
- ICEpdf OS :: Examples :: Extraction :: Text
- ICEpdf OS :: Examples :: Extraction
- ICEpdf OS :: Examples :: JavaFx
- ICEpdf OS :: Examples :: Loading Events
- ICEpdf OS :: Examples :: Print Services
- ICEpdf OS :: Examples :: Search :: Highlight
- ICEpdf OS :: Examples :: Search :: Headless
- ICEpdf OS :: Examples :: Search
- ICEpdf OS :: Examples :: Signatures
- ICEpdf OS :: Examples :: SVG Capture
- ICEpdf OS :: Examples
- ICEpdf OS
+ ICEpdf :: Core :: Core Swing/AWT
+ ICEpdf :: Core
+ ICEpdf :: Viewer : Swing/AWT Viewer RI
+ ICEpdf :: Viewer
+ ICEpdf :: Examples :: Annotation :: Callback
+ ICEpdf :: Examples :: Annotation :: Creation
+ ICEpdf :: Examples :: Annotation
+ ICEpdf :: Examples :: Capture :: Listener
+ ICEpdf :: Examples :: Capture :: PNG
+ ICEpdf :: Examples :: Capture :: Portfolio
+ ICEpdf :: Examples :: Capture :: TIFF
+ ICEpdf :: Examples :: Capture :: Watermark
+ ICEpdf :: Examples :: Capture
+ ICEpdf :: Examples :: Component Swing/AWT
+ ICEpdf :: Examples :: Extraction :: Images
+ ICEpdf :: Examples :: Extraction :: Metadata
+ ICEpdf :: Examples :: Extraction :: Text
+ ICEpdf :: Examples :: Extraction
+ ICEpdf :: Examples :: JavaFx
+ ICEpdf :: Examples :: Loading Events
+ ICEpdf :: Examples :: Print Services
+ ICEpdf :: Examples :: Search :: Highlight
+ ICEpdf :: Examples :: Search :: Headless
+ ICEpdf :: Examples :: Search
+ ICEpdf :: Examples :: Signatures
+ ICEpdf :: Examples :: SVG Capture
+ ICEpdf :: Examples
+ ICEpdf
 ```
 From the reactor summary above it can be see then the three main modules are core, viewer and examples. Each can be build individually if desired.
 ```
