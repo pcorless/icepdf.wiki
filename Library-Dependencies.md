@@ -1,4 +1,4 @@
-The maven central repo poms take care of all the needed dependencies.  However if you are hand crafting the dependencies then hear is a break down of what does what. 
+The maven central repo poms take care of all the needed dependencies.  However if you are hand crafting the dependencies here is a break down of what does what. 
 
 ## Encryption Support 
 ```xml
