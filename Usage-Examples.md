@@ -1,5 +1,3 @@
-#Usage Examples
-
 The examples are simplified applications that demonstrate how to use a specific feature or capability.
 
 ### Annotations
