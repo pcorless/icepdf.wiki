@@ -11,4 +11,3 @@ Give or take another 15 years and the things changed again. The library found a 
 - [Configuration](./Configuration)
 - [Advance Topics](./Advanced-topics)
 
-## Release Notes 
