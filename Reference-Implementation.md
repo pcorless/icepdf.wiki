@@ -26,12 +26,14 @@ Option | Description
 -loadfile filename | Starts the ICEpdf Viewer and displays the specified local PDF file. Use the following syntax: `-loadfile c:/examplepath/file.pdf`
 -loadurl url | starts the ICEpdf Viewer and displays the PDF file at the specified URL. Use the following syntax: `-loadurl http://www.examplesite.com/file.pdf`
 
-## Customizing the Viewer (ViewerPropertiesManager)
+## Customizing the Viewer 
+
+### ViewerPropertiesManager
 The viewer Reference Implementation can be configured using properties defined at runtime. These properties allow for easy manipulation of the Viewer RI functionality without having to modify and compile the viewer source code.
 
 When the Viewer RI is run for the first time settings are persisted using the Java Preferences API. The location of backing file is platform dependent.
 
-## General Properties
+#### General Properties
 Property	| Type | Description
 ------- | ---- | -----------	 
 application.viewerpreferences.hidemenubar | boolean | Hides the menubar. Default value false.
@@ -43,7 +45,7 @@ application.chromeOnStartup | string | Start with with chrome look and feel, def
 application.showLocalStorageDialogs | string | Yes is default value. Show dialog to use before writing properties to disk.
 application.datadir| string| Directory to write properties file to in users home, default .icesoft/icepdf-viewer.
 
-## Toolbar Properties
+#### Toolbar Properties
 Property	| Type | Description
 ------- | ---- | -----------	 
 application.toolbar.show.pagenav | boolean|Show page navigation controls; first, previous, next and last. Default is true.
@@ -54,12 +56,12 @@ application.toolbar.show.pagenav | boolean | Shows page navigation controls, nex
 application.toolbar.show.tool | boolean | Hide all toolbars. Default is false.
 application.toolbar.show.annotation | boolean | Shows annotation creation controls. Default is true.
 application.toolbar.show.utility | boolean | Shows utility pane control to show/hide utility pane. Default is true.
-## Zoom Toolbar Properties
+#### Zoom Toolbar Properties
 Property	| Type | Description
 ------- | ---- | -----------
 application.zoom.factor.default | number | Float value of default page zoom. Default if 1.0
 application.zoom.range.default | string | Comma separate list of float values of zoom combo box. Default value is 0.05,0.1,0.25,0.5,0.75,1.0,1.5,2.0,3.0,4.0,8.0,16.0,24.0,32.0,64.0
-## Utility Toolbar Properties
+#### Utility Toolbar Properties
 Property	| Type | Description
 ------- | ---- | -----------
 application.toolbar.show.utility | boolean | show utility toolbar and children. Default is true.
@@ -68,7 +70,7 @@ application.toolbar.show.utility.open | boolean | Show the open control, default
 application.toolbar.show.utility.search | boolean | Show the search control, default is true.
 application.toolbar.show.utility.pane | boolean | Show the utility pane control, default is true.
 application.toolbar.show.utility.print  | boolean | Show the print control, default is true.
-## Tools Toolbar Properties
+#### Tools Toolbar Properties
 Property	| Type | Description
 ------- | ---- | -----------
 pplication.toolbar.show.tool | boolean | Show the tools toolbar and children. Default is true.
@@ -81,14 +83,14 @@ application.utilitypane.show.search | boolean | Show the search panel tab, defau
 application.utilitypane.show.annotation | boolean | Show the annotation properties pane, default is true.
 application.utilitypane.show.thumbs | boolean | Show the thumbnail view pane, default is true.
 application.utilitypane.show.layers | boolean | Show the layers view pane, default is true.
-## Utility Pane Properties
+#### Utility Pane Properties
 Property | Type | Description
 ------- | ---- | -----------
 application.statusbar | boolean | Show the status bar and child component, default is true.
 application.statusbar.show.statuslabel | boolean | Show the status label, default is true.
 application.statusbar.show.viewmode | boolean | Show the view mode controls, default is true.
 
-## Customization the Viewer (SwingViewBuilder)
+### SwingViewBuilder
 The `org.icepdf.ri.common.SwingViewBuilder` class constructs a set of GUI components which are pre-configured to work with the `org.icepdf.ri.common.SwingController` class to manipulate and reflect the status of view of a rendered PDF document.
 
 The `SwingViewBuilder` methods, `buildViewerFrame` and `buildViewerPanel`, provide the high-level entry points for the GUI construction process, with each constructing complete PDF Viewer user interfaces. In addition, numerous other build... methods are available that construct specific components and subcomponents.
