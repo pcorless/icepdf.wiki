@@ -1,7 +1,7 @@
 ## Dependencies
 The maven central repo poms take care of all the needed dependencies.  However if you are hand crafting the dependencies here is a break down of what does what. 
 
-## Encryption Support 
+### Encryption Support 
 ```xml
 <dependency>
     <groupId>org.bouncycastle</groupId>
@@ -16,7 +16,7 @@ The maven central repo poms take care of all the needed dependencies.  However i
     <artifactId>bcpkix-jdk15on</artifactId>
 </dependency>
 ```
-## Embedded Font Support
+### Embedded Font Support
 ```xml
 <dependency>
     <groupId>org.apache.pdfbox</groupId>
@@ -28,14 +28,14 @@ The maven central repo poms take care of all the needed dependencies.  However i
 </dependency>
 ```
 
-## TIFF/CCITTFAX Images
+### TIFF/CCITTFAX Images
 ```xml
 <dependency>
     <groupId>com.twelvemonkeys.imageio</groupId>
     <artifactId>imageio-tiff</artifactId>
 </dependency>
 ```
-## JPEG2000 Images
+### JPEG2000 Images
 ```xml
 <dependency>
     <groupId>org.apache.pdfbox</groupId>
