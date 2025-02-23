@@ -56,7 +56,7 @@ And of course the whole project hierarchy can be built with:
 # or with full group id. 
 ~$ mvn package
 ```
-## Versioning and Publishing
+### Versioning and Publishing
 When working with ICEpdf source it common to install compiled core and viewer jars into a local repository. The maven command for install is a as follows:
 ```
 # Install icepdf-core.jar in local repository
