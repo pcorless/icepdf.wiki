@@ -2,7 +2,7 @@ The ICEpdf Viewer is a reference implementation of a standalone PDF viewer appli
 
 The application uses the SwingViewBuilder object to create the GUI elements in the viewer application, such as the toolbar and menu system. These GUI elements, including the page view, are controlled by the SwingController Object which produces a rich viewer application that can be used as is in most implementations.
 
-### Adding the maven dependencies to your project
+### Maven dependencies
 ```xml
 <dependency>
     <groupId>com.github.pcorless.icepdf</groupId>
