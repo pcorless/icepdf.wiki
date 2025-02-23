@@ -106,8 +106,19 @@ If you prefer to customize the GUI components that the `SwingViewBuilder` create
 2. Subclass the `SwingViewBuilder` class and override the build... methods that you need to modify. The advantage of this approach is that your application will automatically incorporate any changes or additions to the Viewer user interface provided in subsequent releases of ICEpdf for those methods that you haven't overridden. For example, if you are satisfied with the default Viewer Component user interface, but need to modify the Help->About menu-item to display a custom About dialog for your application, you would extend the SwingViewBuilder class and override the buildAboutMenuItem() method to return a menu item that displays your custom About dialog. If a future version of ICEpdf includes additional Tools, such as a Text Selection Tool, your user interface will automatically adopt the new toolbar and menu changes to add support for the new Tool without requiring any manual integration of the new code.
 
 ## Digital Signatures
+Digital signatures are an important features in the PDF specification allowing producers digitally sign PDF content which in turn make is possible to verify if a document has been altered since it was signed.   
 ### Validation
+The library supports validating digital signatures as well as viewing certificate details.  A signature annotation can be right clicked on to expose a context menu that will launch a signature properties dialog or a certificate properties dialog. 
 ### Creation
+The library also support the creation of digital signatures via the Signature Annotation Tool in the main tool bar of the viewer RI.  A user can then use the tool to create a signature annotation field.  Once created the annotation's context menu can be used to add a a signature. The document must be exported for the libraries signer to actually sign the document.  The exported document will be digitally signed using the signature previously.  It is possible to have more than one signature annotation in the document but they must all use the same certificate.  When a work flow needs a second signature the exported document from signer 1 must be use as the source for the second signature.
+#### PKCS Configuration
+The viewer RI's Preferences Dialog has a Security tab that allows a user the configuration path for either a PKCS11 configuration file or PKCS12 Keystore file.  
+#### PKCS12 Keystore setup
+Creating a new self singed signer certificate is a relatively straight forward process. The follow steps will show the steps needs to create a new Keystore with a self signed signer certificate that can be used to sign documents.
+
+#### PKCS11 Keystore setup
+PKCS11 keystore is read from a card reader and configuration varies significantly between vendors.  More information on various configuration options can be found here, More information on the pkcs11 configuration file can be found here,
+ * https://docs.oracle.com/en/java/javase/11/security/pkcs11-reference-guide1.html .  Once configured any signer certificates will be shown in the add signature dialog. 
 
 ### Annotation Tools
 #### Markup
