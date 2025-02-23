@@ -26,4 +26,17 @@ Option | Description
 -loadfile filename | Starts the ICEpdf Viewer and displays the specified local PDF file. Use the following syntax: `-loadfile c:/examplepath/file.pdf`
 -loadurl url | starts the ICEpdf Viewer and displays the PDF file at the specified URL. Use the following syntax: `-loadurl http://www.examplesite.com/file.pdf`
 
+## Digital Signatures
+### Validation
+### Creation
+
+### Annotation Tools
+#### Markup
+#### Redaction
+#### Text
+#### Shapes
+
+### Destinations and Outlines Editing
+#### Destinations
+#### Outlines
 
