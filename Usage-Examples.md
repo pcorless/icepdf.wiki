@@ -30,6 +30,9 @@ The examples are simplified applications that demonstrate how to use a specific 
 ### Print Services
 - [Java Print Services](https://github.com/pcorless/icepdf/tree/master/examples/printservices)
 
+### Redacting Content
+- [Headless Text Redaction](https://github.com/pcorless/icepdf/tree/main/examples/redaction)
+
 ### Search 
 - [Search Highlight](https://github.com/pcorless/icepdf/tree/master/examples/search/component)
 - [Headless Search](https://github.com/pcorless/icepdf/tree/master/examples/search/headless)
