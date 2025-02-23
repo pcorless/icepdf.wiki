@@ -75,7 +75,7 @@ Property	| Type | Description
 ------- | ---- | -----------
 pplication.toolbar.show.tool | boolean | Show the tools toolbar and children. Default is true.
 application.toolbar.show.annotation | boolean | Show the annotation toolbar and children. Default is true.
-## Utility Pane Properties
+#### Utility Pane Properties
 Property	| Type | Description
 ------- | ---- | -----------
 pplication.utilitypane.show.bookmarks | boolean | Show the document outline panel tab, default is true.
