@@ -1,8 +1,0 @@
-- [Dependencies](Library-Dependencies)
-- [Building From Source](./Building-From-Source)
-  - [Maven Build](./Maven-Build)
-  - [Gradle Build](./Gradle-Build)
-- [Customizing the SwingViewBuilder](./Customizing-the-SwingViewBuilder)
-- [Implementing a SecurityCallback](./Implementing-a-SecurityCallback)
-- [Implementing an AnnotationCallback](./Implementing-an-AnnotationCallback)
-- [Internationalization](./Internationalization)
