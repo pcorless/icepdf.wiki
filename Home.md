@@ -11,7 +11,7 @@ Give or take another 15 years and things changed again. The library found a new 
 - [Advance Topics](./Advanced-topics)
 
 ## Issue Reporting Guide
-Issues are created to help identify and define a bug, improvement or a new feature.  The issue tracking system is designed to track one specific subject, so please don’t overfill a single issue, create another one to keep the ratio 1:1.  There is an old saying “you get more with honey than vinegar”, please be as friendly and constructive as possible when creating a new issue.  I support and add to this library in my space time because I like doing it, I'd hate for that to change.   
+Issues are created to help identify and define a bug, improvement or a new feature.  The issue tracking system is designed to track one specific subject, so please don’t overfill a single issue, create another one to keep the ratio 1:1.  There is an old saying “you get more with honey than vinegar”, please be as friendly and constructive as possible when creating a new issue.  I support and add to this library in my spare time because I like doing it, I'd hate for that to change.   
 
 Issues that are related to the rendering of a single PDF files almost always need a sample file to be submitted with the issue.  There are a few exceptions were logging can shed light on the issue but to iterate we almost always need the file question to solve the issue.   But if you have a nice logging exception make sure to include it too.  
 
