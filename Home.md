@@ -2,7 +2,7 @@
 
 As legend has it the initial implementation of the library came out of Italy and was originally named pdfGo.  At the time there was a popular embedded web browser that had a plug-in API and a need to view PDF documents. One acquisition later pdfGo became ICEpdf and a couple of months afterwards the version 1.0.0 was released.    The closed source version of ICEpdf slowly gained adoption but in 2009 a good portion of the library was made open source and a small community was built around it... 
 
-Give or take another 15 years and things changed again. The library found a new home on GitHub.  A lot of things have changed, but the intent is still the same.  Provide a pure Java solution to rendering and viewing PDF documents.   
+Give or take another 15 years and things changed again. The library found a new home on GitHub as just icepdf (all lowercase).  A lot of things have changed, but the intent is still the same.  Provide a pure Java solution to rendering and viewing PDF documents.   
 
 ## Getting Started
 - [Viewer Reference Implementation (RI)](./Reference-Implementation) 
@@ -22,7 +22,7 @@ Lastly make sure to search existing issues before creating a new issue and make 
 ## FAQ
 
 ### Which versions of java a supported? 
-Officially we support Oracle's JDK 11 but the library can be compiled with OpenJDK all the way up the the latest version.  See comments in the Gradle build scripts if you need support for modules. 
+Officially we support OpenJDK 11 but the library can be compiled with most other JVM distributions.  See comments in the Gradle build scripts if you need support for modules. 
 
 ### I cannot upload a file, how can I get my issue fixed?
 I sample file is generally needed for most issues but in some cases uploading the file to a public forum isn't possible.  In such cases enable 'finest' level debugging and append the logs to the issue tracker.  Keep in mind even logs can have sensitive data so make sure to scrub the logs for patient names or other sensitive data. Email me privately and I'm sure something can be worked out. 
