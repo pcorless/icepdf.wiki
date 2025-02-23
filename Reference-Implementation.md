@@ -119,3 +119,69 @@ If you prefer to customize the GUI components that the `SwingViewBuilder` create
 #### Destinations
 #### Outlines
 
+## Internationalization
+The ICEpdf Viewer RI provides support for internationalization so that it can easily be adapted (localized) to various languages and regions. Internationalization is implemented using standard Java 2 Internationalization mechanisms.
+
+Preliminary support for Danish, German, Spanish, Finish, French, Italian, Dutch, Norwegian, Portuguese and Swedish. This includes the default menus and toolbars but does not include dialogs and the utility panels. In the future support for dialogs and utility pane is expected.
+
+The ICEpdf Viewer RI stores language bundles in the package, org.icepdf.ri.resources.
+
+## Callbacks
+### SecurityCallback
+When the Document class encounters a PDF document that is encrypted with Acrobat standard security, it first tries to open the PDF file with an empty password string. If the Document class fails to validate the empty password, the application must have a mechanism to request the password. You can use the `org.icepdf.core.SecurityCallback` interface to do this.
+
+The interface has one method, which is called by the Document class to retrieve a document's password. You can implement the `SecurityCallback` interface in numerous ways to meet the needs of your application. For example, the package` org.icepdf.core.ri.common `contains reference code for the `SecurityCallback` in the class `MyGUISecurityCallback`.
+
+Consider the following code which would allow a user to type in the documents password if needed.
+
+```java
+// new document instance
+Document document = new Document();
+// setup a security callback before opening an encrypted document.
+document.setSecurityCallback(new SecurityCallback(){
+    public String requestPassword(Document document) {
+        System.out.println(
+            "This document is Encrypted please type the document password:");
+        String input = "";
+        // get users  password
+        try {
+            BufferedReader stdin =
+                new BufferedReader(new InputStreamReader(System.in));
+            input = stdin.readLine();
+        } catch (IOException e) {}
+        return input;
+    }
+});
+// finally open the document
+```
+The anonymous inner class allows a developer to handle how they want to ask a user for the password. In this case the command line is used, but alternatively a dialog or some other input form could have been use.
+
+### AnnotationCallback
+ICEpdf can optionally be configured to support interacting with link annotations. The Viewer RI and Pilot RI, by default, come configured with their own implementations of the `org.icepdf.core.AnnotationCallback`. They differ only by how they handle external URI Actions. The Viewer RI will load an external URI with the Operating System's default web browser.
+
+ICEpdf only supports annotations via the mouse pointer; there is no keyboard support at this time. When the mouse is moved over a portion of a PDF document which is marked as an annotation, the mouse cursor will change into a hand with a pointing finger. When a user clicks on the annotation, ICEpdf will draw any effect specified by the selected annotation, but it will not execute the annotation action; it instead passes the selected annotation to the AnnotationCallback. It is up to the AnnotationCallback implementation to process the annotation's actions.
+
+A default implementation of an AnnotationCallback can be found in `org.icepdf.core.ri.common.MyAnnotationCallback`.
+
+The following code snippet shows how to configure the `SwingController` with an `AnnotationCallback` that would allow the user to interact with annotations in a PDF document.
+
+```java
+// build a component controller
+SwingController controller = new SwingController();
+
+SwingViewBuilder factory = new SwingViewBuilder(controller);
+
+JPanel viewerComponentPanel = factory.buildViewerPanel();
+
+// add interactive mouse link annotation support via callback
+controller.getDocumentViewController().setAnnotationCallback(
+        new org.icepdf.ri.common.MyAnnotationCallback(
+                controller.getDocumentViewController()));
+
+JFrame applicationFrame = new JFrame();
+applicationFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+applicationFrame.getContentPane().add(viewerComponentPanel);
+
+// Now that the GUI is all in place, we can try openning a PDF
+controller.openDocument(filePath);
+```
