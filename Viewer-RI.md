@@ -114,7 +114,12 @@ The library also support the creation of digital signatures via the Signature An
 #### PKCS Configuration
 The viewer RI's Preferences Dialog has a Security tab that allows a user to set the configuration path for either a PKCS11 configuration file or PKCS12 Keystore file.  
 #### PKCS12 Keystore setup
-Creating a new self singed signer certificate is a relatively straight forward process. The follow steps will show the steps needs to create a new Keystore with a self signed signer certificate that can be used to sign documents.
+Creating a new self singed signer certificate is a relatively straight forward process. The follow steps will show the steps needs to create a new PKCS12 file that contains a private key and certificate.  
+1. Create a private key and self-signed certificate with this command:
+`openssl req -newkey rsa:2048 -keyout my-private.key -x509 -days 365 -out my-cert.crt`
+2. Create PKCS12 file from the private key and cert with:
+`openssl pkcs12 -inkey my-private.key -in my-cert.crt -export -out my-pkcs12-combo.pfx`
+3. Use the Viewer RI preference dialog Signature tab to point at the my-pkcs12-combo.pfx file created above. 
 
 #### PKCS11 Keystore setup
 PKCS11 keystore is read from a card reader and configuration varies significantly between vendors.  More information on various configuration options can be found here, https://docs.oracle.com/en/java/javase/11/security/pkcs11-reference-guide1.html .  Once configured any signer certificates will be shown in the add signature dialog. 
