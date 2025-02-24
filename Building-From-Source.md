@@ -1,7 +1,5 @@
 The icepdf jars can be found on maven central for seamless integration into your build tool of choice.
 
-Building the icepdf library from source first requires that the libraries source is checked out using a GIT client from https://github.com/pcorless/icepdf/. Once downloaded the project can be built using Maven or Gradle.
-
 ## Maven Build
 Maven can be used to build the ICEpdf core, viewer and example modules. This build does not build the distribution package, the [Gradle](Gradle-Build) build can be used for this if desired. The reactor build order of the maven 
 project looks as follows:
