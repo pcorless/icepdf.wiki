@@ -135,6 +135,11 @@ Free text annotations allow the insertion of text on a document as well as custo
 #### Shapes
 Square, circle and line annotations can be created using the respective tools. 
 
+### Text Editing
+Icepdf 7.3.0 introduced a new text editing feature which is available when the text selection tool is active and no text is selected.   Right clicking on any text block will expose a context menu with commands for editing a word or a whole line.  Editing PDF text is tricky at best and results will vary significantly depending on how the content stream was written and if the font contains full character set.  The edit dialog will show a warning if the font used does not meet specific criteria.  
+
+Text editing was intended for small edits and corrections and should not be considered a full featured editing tool.  The feature works well on some documents and will produce poor results on other documents. If a line of text has different fonts or font styles then use the edit word feature otherwise some font formatting will be lost.   
+
 ### Destinations and Outlines Editing
 Icepdf 7.3.0 introduced the editable outlines and a new insert file menu item that allows the insertion of outlines into a document. 
 #### Destinations
