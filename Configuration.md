@@ -27,6 +27,17 @@ The maven central repo poms take care of all the needed dependencies.  However i
     <artifactId>commons-logging</artifactId>
 </dependency>
 ```
+### Optimized Font Substitution 
+Some PDF documents do not embed the fonts required to render the document in the document itself. For icepdf to display these documents accurately, it must substitute an available system font for any non-embedded fonts used in the document. The following optional but recommended configurations can be used to improve icepdf's ability to find and select a system font that best matches the non-embedded font specified by the PDF document.
+
+#### Supporting the 14 Standard Adobe Fonts
+
+To enable the best possible font substitution for the 14 standard Adobe fonts, you can download and install the fonts provided by Ghostscript, which are freely available at:
+
+[https://sourceforge.net/projects/gs-fonts/files/gs-fonts/](https://sourceforge.net/projects/gs-fonts/files/gs-fonts/)
+
+Font installation procedure vary by platform.  But once installed, the viewers font cache can cleared and re-scanned using the preference dialog. 
+
 
 ### TIFF/CCITTFAX Images
 ```xml
