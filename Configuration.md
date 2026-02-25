@@ -35,6 +35,16 @@ Ghostscript, which are freely available at:
 
 Font installation procedure vary by platform.  But once installed, the viewers font cache can cleared and re-scanned using the preference dialog. 
 
+### Content Stream Font Embedding
+When an annotation's content stream contains renderable text the library will embedded a subset of the specified font in the file.  This support can be improved by making sure the icepdf-fonts.jar is also on the class path. If your usage case does not include writing annotations or signatures with visible annotations this jars is not needed on the classpath
+```xml
+<dependency>
+    <groupId>com.github.pcorless.icepdf</groupId>
+    <artifactId>icepdf-fonts</artifactId>
+    <version>${version}</version>
+</dependency>
+```
+
 ### Reading Fonts from the classpath
 It may be desirable to bundles fonts with your application to aid in rendering fonts.  This can be achieved with the following code:
 
