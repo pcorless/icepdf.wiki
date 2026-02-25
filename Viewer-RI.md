@@ -112,7 +112,7 @@ The library supports validating digital signatures as well as viewing certificat
 ### Creation
 The library also support the creation of digital signatures via the Signature Annotation Tool in the main tool bar of the viewer RI.  A user can use the tool to create a signature annotation field.  Once created the annotation's context menu can be used to add a a signature. The document must be exported for the libraries signer to actually sign the document.  The exported document will be digitally signed using the signature previously specified.  It is possible to have more than one signature annotation in the document but they must all use the same certificate.  When a work flow needs a second signature the exported document from signer 1 must be used as the source for the second signature.
 #### PKCS Configuration
-The viewer RI's Preferences Dialog has a Security tab that allows a user to set the configuration path for either a PKCS11 configuration file or PKCS12 Keystore file.  
+The viewer RI's Preferences Dialog has a Security tab that allows a user to set the configuration path for either a PKCS11 configuration file or PKCS12 Keystore file.  There is also as section to specify a Time Stamp Authority (TSA) URL which will be used to provide a time stamp token during the signing process. 
 #### PKCS12 Keystore setup
 Creating a new self singed signer certificate is a relatively straight forward process. The follow steps will show the steps needs to create a new PKCS12 file that contains a private key and certificate.  
 1. Create a private key and self-signed certificate with this command:
