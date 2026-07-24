@@ -88,112 +88,184 @@ The imaging core can be configured to scale images. Image scaling in some cases 
 
 ## Summary of Image Scaling Configuration Properties
 
-Property | Value | Description
--------- | ----- | -----------
-org.icepdf.core.imageReference | default | Image proxy implementation, no image scaling takes place (Default).
-org.icepdf.core.imageReference | scaled | Image proxy implementation but will also scale images with the intent of saving the amount of memory used to display an image. Images less then 1000 pixels in width are not scaled.
-org.icepdf.core.imageReference | mipmap | Mipmap implementation and image proxy which will create a series of scaled images, displaying the smaller version at small zoom values and the larger image at large zoom values.
-org.icepdf.core.imageReference | smoothScaled | SmoothScaled implementation will scale images slightly via a trilinear scaling process that softens the edges of the image improving readability of most CCITTFax images.
-org.icepdf.core.imageReference | blurred | Blurred implementation slightly blures the image smoothing out some image types and produces output similar to ICEpdf.
+Image handling in ICEpdf is pluggable via a *reference type* selected at startup. The active type is chosen with `org.icepdf.core.imageReference` and must be set on the JVM **before the first page renders** (the factory reads it in a static initializer). An unknown value logs a warning and falls back to `default`.
 
-### Image Pool
-The Image pool is a Map of the most recently used images. The pools size by default is setup to be 1/4 the heap size. So as the pool grows it will self trim to keep the memory foot print at the specified max. The max pool size can be specified by using the `org.icepdf.core.views.imagePoolSize` system property. The value is specified in MB. For system with a constrained memory foot print the image pool can also be turned off with the property `org.icepdf.core.views.imagePoolEnabled=false`, the default value is true.
+### Image reference type (`org.icepdf.core.imageReference`)
 
-### Image Masking
-Image masks are an image that is used to define transparent regions on a parent image. The masking image is often quite a bit larger then the parent image and as a result we scale by default the parent image to match the image mask. The process results in a higher quality image render but also uses significantly more memory. For systems with a constrained memory foot print the system property `org.icepdf.core.imageMaskScale.quality=false` can be used to scale the mask to the size of the smaller parent image and thus save memory but at the cost of image quality.
+| Value | Behaviour |
+|-------|-----------|
+| `default` | `ImageStreamReference` — no scaling; image decoded at native resolution. **(Default)** |
+| `scaled` | Downscales large images to save memory. Width ≤ 1000 px: unscaled; 1000–1500 px: ×0.75; > 1500 px: ×0.5. |
+| `mipmap` | Builds a series of progressively half-scaled images (down to ~20 px) and picks the nearest level for the current zoom. |
+| `smoothScaled` | Trilinear scaling with a custom black-and-white path; softens edges and improves readability of CCITT fax / scanned images. |
+| `blurred` | Applies a light box blur to large images to smooth harsh scan artifacts. |
+
+### Per-type tuning properties
+
+These refine the behaviour of the non-default reference types. Defaults reflect the current source.
+
+| Property | Default | Applies to | Description |
+|----------|--------:|------------|-------------|
+| `org.icepdf.core.imageReference.smoothscaled.maxwidth` | `7000` | `smoothScaled` | Max source width (px) eligible for smooth scaling. |
+| `org.icepdf.core.imageReference.smoothscaled.maxheight` | `7000` | `smoothScaled` | Max source height (px) eligible for smooth scaling. |
+| `org.icepdf.core.imageReference.blurred.dimension` | `3` | `blurred` | Box-blur kernel size (N×N). |
+| `org.icepdf.core.imageReference.blurred.minwidth` | `1800` | `blurred` | Minimum image width (px) before blurring is applied. |
+| `org.icepdf.core.imageReference.blurred.minheight` | `2200` | `blurred` | Minimum image height (px) before blurring is applied. |
+
+### Decode / proxy behaviour
+
+| Property | Default | Description |
+|----------|--------:|-------------|
+| `org.icepdf.core.imageProxy` | `true` | Decode images on a background thread (proxy). Set `false` to decode inline. |
+| `org.icepdf.core.imageReference.eagerDecode` | `false` | Pre-decode page images ahead of the content parser rather than lazily. |
+
+### Image pool
+
+| Property | Default | Description |
+|----------|--------:|-------------|
+| `org.icepdf.core.views.imagePoolEnabled` | `true` | Enables the weak-reference cache of decoded `BufferedImage`s shared across views. Set `false` to disable pooling entirely. |
+
+> **Note:** `org.icepdf.core.views.imagePoolSize` is **no longer functional**. It survives only in code comments; no code reads it. Remove it from any configuration — it is silently ignored.
+
+### Image mask scaling (memory-constrained systems)
+
+| Property | Default | Description |
+|----------|--------:|-------------|
+| `org.icepdf.core.imageMaskScale.quality` | `true` | High-quality mask scaling. Set `false` to trade quality for lower memory use. |
+| `org.icepdf.core.imageMaskScale.width` | `7500` | Max mask width (px) before scaling kicks in. |
+| `org.icepdf.core.imageMaskScale.height` | `7500` | Max mask height (px) before scaling kicks in. |
+| `org.icepdf.core.maxSmaskImageSize` | `2000` | Max dimension (px) for soft-mask / transparency-group buffers before the group is rasterized at reduced scale. |
+
+---
 
 ## System Properties
-Many system properties are available for configuring ICEpdf. They can be set programmatically or on the command line. Programmatically, the syntax is as follows:
-```
+
+Many system properties are available for configuring ICEpdf. They can be set programmatically or
+on the command line:
+
+```java
 System.getProperties().put("org.icepdf.core.imageReference", "scaled");
 ```
-
-On the command line, the syntax is as follows:
-
 ```
 java -Dorg.icepdf.core.imageReference=scaled ...
-````
+```
 
-The Dynamic column indicates whether changing the value of the property at runtime has any effect. The possible values are:
+Graphics-pipeline and startup flags are read once during initialization, so set them at launch
+rather than from application code.
 
-No - has no effect at runtime
-Yes - always has effect at runtime
-new - a new instance of the class must be created to see the effect at runtime
-N/A - not applicable
+> **Gradle / IDE note:** Gradle's `run` and `test` tasks fork a JVM that does **not** inherit
+> the daemon's system properties. If a flag "works from `java -jar` but not in the IDE," check
+> *Settings → Build Tools → Gradle → "Build and run using"* — if it's set to *Gradle*, the flag
+> must be forwarded explicitly. `viewer/viewer-awt/build.gradle` forwards an allowlist of prefixes
+> (`org.icepdf.`, `sun.java2d.`, `sun.awt.`, `awt.`, `swing.`, `javax.swing.`).
 
-Annotations Properties | Type | Description | Dynamic
----------------------- | ---- | ----------- | -------
-org.icepdf.core.views.page.annotation.textmarkup.highlight.color | string | Specifies the default color used to create a new highlight annotation.  |  Default value is #ffff00. | No
-org.icepdf.core.views.page.annotation.strikeOut.highlight.color | string | Specifies the default color used to create a new strike out annotation. Default value is #ff0000. | No
-org.icepdf.core.views.page.annotation.strikeOut.underline.color | string | Specifies the default color used to create a new underline annotation. Default value is #00ff00. | No
-org.icepdf.core.views.page.annotation.ink.line.color | string | Specifies the default color used to create a new ink annotation via the LinkAnnotationHandler. Default value is #00ff00. | No
-org.icepdf.core.views.page.annotation.line.stroke.color | string | Specifies the default stroke color used to create a new line annotation via the LineAnnotationHandler and LineArrowAnnotationHandler. Default value is #ff0000. | No
-org.icepdf.core.views.page.annotation.line.fill.color | string | Specifies the default fill color used to create a new square or circle annotation via the SquareAnnotationHandler and CircleArrowAnnotationHandler. Default value is #ffffff. | No
-org.icepdf.core.views.page.annotation.squareCircle.fill.color | string | Specifies the default fill color used to create a new square or circle annotation via the SquareAnnotationHandler and CircleArrowAnnotationHandler. Default value is #000000. | No
-org.icepdf.core.views.page.annotation.squareCircle.stroke.color | string | Specifies the default stroke color used to create a new square or circle annotation via the SquareAnnotationHandler and CircleArrowAnnotationHandler. Default value is #ff0000. | No
-org.icepdf.core.views.page.annotation.text.fill.color | string | Specifies the default fill color used to create a new text annotation. Default value is #ffff00. | No
-org.icepdf.core.views.page.annotation.freeText.font.color | string | Specifies the default font colour used to create a new free text annotation. Default value is #000000. | No
-org.icepdf.core.views.page.annotation.freeText.fill.color | string | Specifies the default fillcolor used to create a new free text annotation. Default value is #ffffff. | No
-org.icepdf.core.views.page.annotation.freeText.font.size | int | Specifies the default font size in points used to create a new free text annotation font. Default value is 24 | No
-org.icepdf.core.views.page.annotation.outline.color | string | Specifies the default color used to draw annotations with invisible borders. Default value is #CCCCCC. | No
-org.icepdf.core.views.page.annotation.outlineResize.color | string | Specifies the default color used when drawing the resize squares on an annotation's border. Default value is #ffffff.	 | No
+### Encryption
 
-Encryption Properties | Type | Description | Dynamic
----------------------- | ---- | ----------- | -------
-rg.icepdf.core.security.jceProvider | string | Specifies the classname of the security provider to use for encrypted documents. The provider must be Sun Java JCE 1.2.1 compliant.Default value is **org.bouncycastle.jce.provider.BouncyCastleProvider**. | No
+| Property | Default | Description |
+|----------|--------:|-------------|
+| `org.icepdf.core.security.jceProvider` | `org.bouncycastle.jce.provider.BouncyCastleProvider` | JCE security provider class used for decryption. |
 
-Imaging Properties | Type | Description | Dynamic
----------------------- | ---- | ----------- | -------
-org.icepdf.core.imageReference | String | sets the default image reference type. Possible values are; 'default', 'scaled' and 'mipmap'. Default value is 'default'. | No
-org.icepdf.core.ccittfax.jai | boolean | If true, JAI will be used to decode CCITTFAX images. Otherwise ICEpdf code will be used to decode CCITTFAX images. Default value is false. | No
-org.icepdf.core.imageProxy | boolean | If true, image will be loaded on as separate thread when the page is initialized. If false the prox will be disabled and images will be loaded on the same thread doing the page parse. Default value is true. | No
+### Imaging
 
-Page View Buffer Properties | Type | Description | Dynamic
----------------- | ---- | ----------- | -------	
-org.icepdf.core.views.buffersize.vertical | string | Sets the vertical ratio that the current viewport height will be multiplied by to create a screen buffer. The default value is 1.0. Using a larger ratio will increase the amount of memory needed by the page view. | No
-org.icepdf.core.views.buffersize.horizontal | string | Sets the horizontal ratio that the current viewport width will be multiplied by to create a screen buffer. The default value is 1.0. Using a larger ratio will increase the amount of memory needed by the page view. | No
-org.icepdf.core.views.refreshfrequency | integer | Specifies the interval between refreshes of the view buffer when content is being rendered. The default value is 250 milliseconds. | No
-org.icepdf.core.views.dirtytimer.interval | integer | Specifies the interval in which a test for a dirty buffer will be executed and consequently when a repaint will occur. The default value is 5 milliseconds. | No
-org.icepdf.core.annotations.interactive.enabled | boolean | If true, link annotation actions can be activated using the system mouse. Default value is true. | No
+The image *reference type* and its scaling knobs are documented in
+[Summary of Image Scaling Configuration Properties](#summary-of-image-scaling-configuration-properties)
+above. Additional imaging flags:
 
-Page Decorator Properties | Type | Description | Dynamic
----------------- | ---- | ----------- | -------	
-org.icepdf.core.views.page.paper.color | string | Default page paper color before PDF content is painted. Default color value is #FFFFFF. | No
-org.icepdf.core.views.page.border.color | string | Default page border color. Default color value is #000000.	 | No
-org.icepdf.core.views.page.shadow.color | string | Default page shadow color. Default color value is #333333.	 | No
-org.icepdf.core.views.background.color | string | Default color value is #808080. | No
-org.icepdf.core.views.page.proxy | boolean | If true the page view component will load and paint the page content using two different theads. If false the page is loaded on the AWT thread. Default value true. | No
+| Property | Default | Description |
+|----------|--------:|-------------|
+| `org.icepdf.core.imageProxy` | `true` | Decode images on a background thread. Set `false` to decode inline. |
+| `org.icepdf.core.imageReference.eagerDecode` | `false` | Pre-decode page images ahead of the content parser. |
+| `org.icepdf.core.imagedecoder.imageio.caching.enabled` | `false` | Enables ImageIO disk caching during decode. |
+| `org.icepdf.core.imageDrawCmd.scale.enabled` | `false` | Enables draw-time downscaling of oversized images. |
+| `org.icepdf.core.ccittfax.checkParentBlackIs1` | `false` | Honour a parent resource's `BlackIs1` when a CCITT fax stream omits it. |
 
-Text extraction Properties | Type | Description | Dynamic
----------------- | ---- | ----------- | -------	
-org.icepdf.core.views.page.text.spaceFraction | integer | Sets the heuristic used to detect if a space should be inserted between two characters. The value is converted to 1/spaceFraction and is multiplied by the average character width. higher values will insert more space and lower values less space. Default value is 3. | No
+### Threading
 
-Text selection Properties | Type | Description | Dynamic
----------------- | ---- | ----------- | -------	
-org.icepdf.core.views.page.text.selectionColor | string | Sets the color used for text selection painting. Default color value is #0077FF. | No
-org.icepdf.core.views.page.text.highlightColor | string | Sets the color used for search highlight painting. Default color value is #FFF600. | No
+| Property | Default | Description |
+|----------|--------:|-------------|
+| `org.icepdf.core.library.threadPoolSize` | *(derived: CPUs − 1)* | General decode/parse thread pool size. An explicit value is floored at 1. |
+| `org.icepdf.core.library.imageThreadPoolSize` | *(derived: CPUs − 1)* | Dedicated image-decode thread pool size. |
+| `org.icepdf.core.library.threadPoolCap` | `8` | Upper cap applied to the derived pool sizes above. |
 
-Threading Properties | Type | Description | Dynamic
----------------- | ---- | ----------- | -------	
-org.icepdf.core.library.threadPoolSize | integer | Sets the max number of threads that ICEpdf can use for its common thread pool executor. The common thread pool is used to initial Page content in the Viewer RI. Default value is 3. | No
-org.icepdf.core.library.painterThreadPoolSize | integer | Sets the max number of threads that ICEpdf can use when painting pages in the Viewer RI PageViewComponentImpl. Default value is 1. | No
-org.icepdf.core.library.imageThreadPoolSize | integer | Sets the max number of threads that ICEpdf can use when proxying image loading work during page parsing. Default value is 5. | No
+### Caching
 
-**Note:** For the Rendering Quality properties below, target can be set for both print and screen. For dynamic changes to these System Properties to take effect, you must call org.icepdf.core.util.GraphicsRenderingHints.reset().
+| Property | Default | Description |
+|----------|--------:|-------------|
+| `org.icepdf.core.streamcache.enabled` | `true` | Caches decompressed stream bytes. Set `false` to disable. (Formerly `filecache.enabled`.) |
+| `org.icepdf.core.views.imagePoolEnabled` | `true` | Enables the decoded-image pool shared across views. |
 
-Rendering Quality Properties | Type | Description | Dynamic
----------------- | ---- | ----------- | -------
-org.icepdf.core.awtFontLoading | boolean | When enabled the java.awt.Font will be used to try and load embedded font files. Default value is false. Has no effect on ICEpdf Pro. | No
-org.icepdf.core.paint.disableAlpha | boolean | If true, all alpha or transparency painting will be suspended. This property can be enabled when printing with in the intension of reducing the spool size. | Yes
-org.icepdf.core.paint.disableClipping | boolean | If true, all clipping will be suspended. This property should only be used if content is missing from printed output. This property can be turned on for printing and turned off once the print job has finished. | Yes
-org.icepdf.core.target.alphaInterpolation | string | Sets the JVM's alpha interpolation rendering hint. The default value for print is VALUE_INTERPOLATION_QUALITY. The default value for screen is VALUE_INTERPOLATION_QUALITY. The other supported value is VALUE_ALPHA_INTERPOLATION_ DEFAULT | Yes
-org.icepdf.core.target.antiAliasing | string | Sets the JVM's antialiasing of all images and text. The default value for print and screen is VALUE_ANTIALIAS_ON. Other supported values are VALUE_ANTIALIAS_DEFAULT and VALUE_ANTIALIAS_OFF. | Yes
-org.icepdf.core.target.background | string | Sets whether a Page will draw a background fill colour before drawing the Page contents. According to the PDF standard, a white background should be drawn. When printing on white paper, for some printers with poor drivers, it is best to not draw a background at all. The default value is VALUE_DRAW_WHITE_BACKGROUND. The other supported value is VALUE_DRAW_NO_BACKGROUND. | Yes
-org.icepdf.core.target.colorRender | string | Sets the JVM's color render rendering hint. The default value for print and screen is VALUE_COLOR_RENDER_QUALITY. The other supported values are VALUE_COLOR_RENDER_DEFAULT. | Yes
-org.icepdf.core.target.dither | string | Sets the JVM's dither rendering hint. The default value for print and screen is VALUE_DITHER_ENABLE. Other supported values are VALUE_DITHER_DEFAULT and VALUE_DITHER_DISABLE. | Yes
-org.icepdf.core.target. fractionalmetrics | string | Sets the JVM's fractional metrics rendering hint. The default value for print and screen is VALUE_FRACTIONALMETRICS_ON. Other supported values are VALUE_FRACTIONALMETRICS_DEFAULT and VALUE_FRACTIONALMETRICS_OFF. | Yes
-org.icepdf.core.target. interpolation | string | Sets the JVM's interpolation rendering hint. The default value for print and screen is VALUE_INTERPOLATION_BICUBIC. The other supported values are VALUE_INTERPOLATION_BILINEAR and VALUE_INTERPOLATION_NEAREST_ NEIGHBOR. | Yes
-org.icepdf.core.target.render | string | Sets the JVM's render rendering hint. The default value for print and screen is VALUE_RENDER_QUALITY. The other supported values are VALUE_RENDER_DEFAULT and VALUE_RENDER_SPEED | Yes
-org.icepdf.core.target.stroke | string | Sets the JVM's stroke rendering hint. The default value for print and screen is VALUE_STROKE_NORMALIZE.The other supported values are VALUE_STROKE_PURE and VALUE_STROKE_DEFAULT. |  Yes 
-org.icepdf.core.target. textAntiAliasing | string | Sets the Font rendering engine's antialiasing rendering hint. The default value is true. The other supported value is false. | Yes
+### Rendering quality — screen
+
+`Dynamic: Yes` (takes effect on the next paint). Values are the corresponding
+`java.awt.RenderingHints` constant names, e.g. `VALUE_ANTIALIAS_ON`.
+
+| Property | Description |
+|----------|-------------|
+| `org.icepdf.core.screen.alphaInterpolation` | Alpha interpolation hint. |
+| `org.icepdf.core.screen.antiAliasing` | Shape anti-aliasing hint. |
+| `org.icepdf.core.screen.textAntiAliasing` | Text anti-aliasing hint. |
+| `org.icepdf.core.screen.colorRender` | Color-rendering hint. |
+| `org.icepdf.core.screen.dither` | Dithering hint. |
+| `org.icepdf.core.screen.fractionalmetrics` | Fractional-metrics hint. |
+| `org.icepdf.core.screen.interpolation` | Image interpolation hint. |
+| `org.icepdf.core.screen.render` | Rendering (speed/quality) hint. |
+| `org.icepdf.core.screen.stroke` | Stroke-control hint. |
+| `org.icepdf.core.screen.background` | Background fill color. |
+
+### Rendering quality — print
+
+Same hint set as *screen*, applied to printing: `org.icepdf.core.print.alphaInterpolation`,
+`.antiAliasing`, `.textAntiAliasing`, `.colorRender`, `.dither`, `.fractionalmetrics`,
+`.interpolation`, `.render`, `.stroke`, `.background`. Tiling patterns additionally honour
+`org.icepdf.core.tiling.antiAliasing` and `org.icepdf.core.tiling.interpolation`.
+
+### Rendering behaviour
+
+| Property | Default | Description |
+|----------|--------:|-------------|
+| `org.icepdf.core.paint.disableAlpha` | `false` | Disables alpha compositing. |
+| `org.icepdf.core.paint.disableClipping` | `false` | Disables clip-path application. |
+| `org.icepdf.core.paint.disableBlendComposite` | `false` | Disables custom blend-mode compositing. |
+| `org.icepdf.core.disableTransparencyGroup` | `false` | Disables transparency-group rasterization. |
+| `org.icepdf.core.disableXObjectSMask` | `false` | Disables soft-mask handling on form XObjects. |
+| `org.icepdf.core.enabledOverPrint` | `true` | Honours overprint (OP/op) in the content stream. |
+| `org.icepdf.core.overpaint` | `false` | Legacy overprint approximation in the graphics state. |
+| `org.icepdf.core.cmyk.subtractive` | `true` | Uses subtractive CMYK blending. |
+| `org.icepdf.core.cmyk.disableICCProfile` | `false` | Skips the ICC profile for CMYK conversion (naive path). |
+| `org.icepdf.core.enabledFontFallback` | `false` | Substitutes a fallback font when a glyph is missing. |
+| `org.icepdf.core.text.optimized` | `true` | Enables optimized text-shape handling. |
+| `org.icepdf.core.strokeAdjustmentEnabled` | *(unset)* | Enables stroke-width adjustment during path painting. |
+| `org.icepdf.core.views.page.progressivePaint` | `true` | Paints pages progressively as content decodes. |
+
+### Text extraction & reading order
+
+| Property | Default | Description |
+|----------|--------:|-------------|
+| `org.icepdf.core.views.page.text.readingOrder` | *(unset)* | Text ordering strategy: `plot` (content-stream order), `ysort` (top-to-bottom), `xycut` (geometry-driven columns). Supersedes `preserveColumns` when set. Unknown values log a warning and fall back to `plot`. |
+| `org.icepdf.core.views.page.text.preserveColumns` | `true` | When `readingOrder` is unset, `true` keeps content-stream plot order; `false` applies a global y-sort. |
+| `org.icepdf.core.views.page.text.trim.duplicates` | `false` | Removes duplicated (overprinted) glyphs from extracted text. |
+
+### Annotations
+
+| Property | Default | Description |
+|----------|--------:|-------------|
+| `org.icepdf.core.annotations.interactive.enabled` | `true` | Enables interactive annotation handling in the viewer. |
+| `org.icepdf.core.page.annotation.privateProperty.enabled` | `false` | Exposes private annotation properties. |
+| `org.icepdf.core.views.page.annotation.highlightContent.enabled` | `true` | Draws highlight-annotation content overlays. |
+
+Annotation *appearance* colors/sizes (highlight, strike-out, ink, line, square/circle, free-text,
+outline, etc.) are also configurable — these were carried over from the previous wiki revision and
+their key names are unchanged; consult the source for current defaults if precise values matter.
+
+### Deprecated / removed
+
+| Flag | Status |
+|------|--------|
+| `org.icepdf.core.target.*` | **Renamed** to `org.icepdf.core.screen.*` / `org.icepdf.core.print.*`. |
+| `org.icepdf.core.library.painterThreadPoolSize` | **Removed.** No painter pool exists. |
+| `org.icepdf.core.ccittfax.jai` | **Removed.** The JAI CCITT path is gone. |
+| `org.icepdf.core.awtFontLoading` | **Removed.** No longer read. |
+| `org.icepdf.core.views.imagePoolSize` | **Ignored.** No longer read; use `imagePoolEnabled` instead. |
+| `org.icepdf.core.filecache.enabled` | **Renamed** to `org.icepdf.core.streamcache.enabled`. The old name is a no-op. |
+| `org.icepdf.core.font.hinting` | No such property exists in ICEpdf. |
 
