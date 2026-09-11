@@ -135,6 +135,18 @@ Free text annotations allow the insertion of text on a document as well as custo
 #### Shapes
 Square, circle and line annotations can be created using the respective tools. 
 
+## Text Selection Key Commands
+| Action  | Convention  |
+|-------|-----|
+| move caret by char | 25  |
+| move caret by line    | 30  |
+| extend by char   | 28  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
 ## Text Editing
 Icepdf 7.3.0 introduced a new text editing feature which is available when the text selection tool is active and no text is selected.   Right clicking on any text block will expose a context menu with commands for editing a word or a whole line.  Editing PDF text is tricky at best and results will vary significantly depending on how the content stream was written and if the font contains full character set.  The edit dialog will show a warning if the font used does not meet specific criteria.  
 
