@@ -136,16 +136,19 @@ Free text annotations allow the insertion of text on a document as well as custo
 Square, circle and line annotations can be created using the respective tools. 
 
 ## Text Selection Key Commands
+Text selection tool supports various key commands to allow for accelerated keyboard based text selection.
 | Action  | Convention  |
 |-------|-----|
-| move caret by char | 25  |
-| move caret by line    | 30  |
-| extend by char   | 28  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
+| move caret by char | ←/→  |
+| move caret by line    | ↑/↓  |
+| extend by char   | Shift+←/→   |
+| extend by line | Shift+↑/↓ |
+| move by word | Ctrl+←/→  |
+| extend by word | Ctrl+Shift+←/→ |
+| line start / end | Home / End |
+| extend to line start/end | Shift+Home/End |
+| select all | Ctrl+A |
+| copy selection | Ctrl+C |
 
 ## Text Editing
 Icepdf 7.3.0 introduced a new text editing feature which is available when the text selection tool is active and no text is selected.   Right clicking on any text block will expose a context menu with commands for editing a word or a whole line.  Editing PDF text is tricky at best and results will vary significantly depending on how the content stream was written and if the font contains full character set.  The edit dialog will show a warning if the font used does not meet specific criteria.  
