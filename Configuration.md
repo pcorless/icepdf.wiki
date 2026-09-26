@@ -119,14 +119,6 @@ These refine the behaviour of the non-default reference types. Defaults reflect 
 | `org.icepdf.core.imageProxy` | `true` | Decode images on a background thread (proxy). Set `false` to decode inline. |
 | `org.icepdf.core.imageReference.eagerDecode` | `false` | Pre-decode page images ahead of the content parser rather than lazily. |
 
-### Image pool
-
-| Property | Default | Description |
-|----------|--------:|-------------|
-| `org.icepdf.core.views.imagePoolEnabled` | `true` | Enables the weak-reference cache of decoded `BufferedImage`s shared across views. Set `false` to disable pooling entirely. |
-
-> **Note:** `org.icepdf.core.views.imagePoolSize` is **no longer functional**. It survives only in code comments; no code reads it. Remove it from any configuration — it is silently ignored.
-
 ### Image mask scaling (memory-constrained systems)
 
 | Property | Default | Description |
@@ -267,5 +259,4 @@ their key names are unchanged; consult the source for current defaults if precis
 | `org.icepdf.core.awtFontLoading` | **Removed.** No longer read. |
 | `org.icepdf.core.views.imagePoolSize` | **Ignored.** No longer read; use `imagePoolEnabled` instead. |
 | `org.icepdf.core.filecache.enabled` | **Renamed** to `org.icepdf.core.streamcache.enabled`. The old name is a no-op. |
-| `org.icepdf.core.font.hinting` | No such property exists in ICEpdf. |
 
