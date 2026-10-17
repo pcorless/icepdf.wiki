@@ -5,8 +5,8 @@ The core API provides a range of utilities for working with PDF documents and ex
 * Programmatic redaction: Permanently remove sensitive text and content from a document.
 * Programmatic annotation creation: Add annotations such as highlights, notes, links, and markup through code.
 * Printing: Print documents using the standard Java printing services.
-
-Examples can be found int the [examples](./Usage-Examples)folder. The following is an
+ 
+Examples can be found int the [examples](./Usage-Examples) folder. The following is an
 example of how to save page captures in an SVG format
 
 ## Building the Jar from Source
