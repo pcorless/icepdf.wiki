@@ -24,7 +24,7 @@ Embed the Viewer RI as a component.
 - [Text](https://github.com/pcorless/icepdf/tree/master/examples/extraction/text) - Extract document text. 
 
 ### JavaFx
-- [JavaFX integration](https://github.com/pcorless/icepdf/tree/master/examples/javafx) - Embed the Viewer RI swing component in JavaFX application.
+- [JavaFX integration](https://github.com/pcorless/icepdf/tree/master/examples/javafx) - Embed example of JavaFX component.
 
 ### Loading Events
 - [loading events](https://github.com/pcorless/icepdf/tree/master/examples/loadingEvents) - Listen for page loading events. 
