@@ -1,8 +1,11 @@
-The icepdf Viewer is a reference implementation of a standalone PDF viewer application. You can use it as is, or as a starting point for your own custom application.
+The icepdf Swing viewer is a reference implementation of a stand-alone PDF viewer built on Swing/AWT. You can use it as is, embed it in your own application, or use it as a starting point for a custom viewer.
 
-The application uses the SwingViewBuilder object to create the GUI elements in the viewer application, such as the toolbar and menu system. These GUI elements, including the page view, are controlled by the SwingController Object which produces a rich viewer application that can be used as is in most implementations.
+The viewer is built from two classes. `SwingViewBuilder` creates the user interface components, such as the toolbar, menus and page view, and `SwingController` connects them to the document and manages their state. Together they produce a full-featured viewer that works as is for most applications.
+
+A newer JavaFX viewer is also available; see [Viewer JavaFX RI](Viewer-JavaFX-RI).
 
 ### Maven dependencies
+
 ```xml
 <dependency>
     <groupId>com.github.pcorless.icepdf</groupId>
@@ -15,216 +18,212 @@ The application uses the SwingViewBuilder object to create the GUI elements in t
     <version>x.y.z</version>
 </dependency>
 ```
-### Launching the Viewer RI
-To start the icepdf Viewer via any maven project with the icepdf dependencies:
 
-`mvn exec:java -Dexec.mainClass=org.icepdf.ri.viewer.Launcher`
+## Launching the Viewer
 
-### Command Line Options
-Option | Description
------- | -----------
--loadfile filename | Starts the icepdf Viewer and displays the specified local PDF file. Use the following syntax: `-loadfile c:/examplepath/file.pdf`
--loadurl url | starts the icepdf Viewer and displays the PDF file at the specified URL. Use the following syntax: `-loadurl http://www.examplesite.com/file.pdf`
+From any Maven project with the icepdf dependencies:
 
-## Customizing the Viewer 
+```
+mvn exec:java -Dexec.mainClass=org.icepdf.ri.viewer.Launcher
+```
+
+From a source checkout:
+
+```
+./gradlew :viewer:viewer-awt:run
+```
+
+### Command line options
+
+| Option | Description |
+|---|---|
+| `-loadfile <file>` | Opens a local PDF file, for example `-loadfile /home/user/file.pdf` |
+| `-loadurl <url>` | Opens a PDF file from a URL, for example `-loadurl https://www.example.com/file.pdf` |
+| `-print <printer>` | Prints the loaded file to the named printer |
+| `-pkcs11path <file>` | Path to a PKCS#11 configuration file for signing |
+| `-pkcs12path <file>` | Path to a PKCS#12 keystore for signing |
+
+## Configuring the Viewer
 
 ### ViewerPropertiesManager
-The viewer Reference Implementation can be configured using properties defined at runtime. These properties allow for easy manipulation of the Viewer RI functionality without having to modify and compile the viewer source code.
 
-When the Viewer RI is run for the first time settings are persisted using the Java Preferences API. The location of backing file is platform dependent.
+The viewer is configured with properties, so its features can be turned on and off without changing or recompiling the viewer source. Settings are stored with the Java Preferences API, whose backing store is platform dependent.
 
-#### General Properties
-Property	| Type | Description
-------- | ---- | -----------	 
-application.viewerpreferences.hidemenubar | boolean | Hides the menubar. Default value false.
-application.viewerpreferences.hidetoolbar | boolean | Hides the top toolbar. Default value false.
-application.viewerpreferences.fitwindow | boolean | When enabled shows the document with fit to width if the document does not already specify a default view. Default value, true.
-application.menuitem.show.keyboard.shortcuts | boolean | Enables/disables menubar key events, default is true.
-application.alwaysShowImageSplashWindow | string | Enables/disables the splash window, default is no
-application.chromeOnStartup | string | Start with with chrome look and feel, default value is yes.
-application.showLocalStorageDialogs | string | Yes is default value. Show dialog to use before writing properties to disk.
-application.datadir| string| Directory to write properties file to in users home, default .icesoft/icepdf-viewer.
+Default values come from `ICEpdfDefault.properties` in `org/icepdf/ri/viewer/res/`. Supplying your own copy of this file is the easiest way to configure a custom build. Alternatively, set properties through `ViewerPropertiesManager.getInstance()` before the viewer is built. Once settings have been saved to the user's preferences, `clearPreferences()` restores the defaults.
 
-#### Toolbar Properties
-Property	| Type | Description
-------- | ---- | -----------	 
-application.toolbar.show.pagenav | boolean|Show page navigation controls; first, previous, next and last. Default is true.
-application.toolbar.show.fit | boolean | Shows page fit controls; normal, hight and width. Default is true.
-application.toolbar.show.zoom | boolean | Shows page zoom controls. Default is true.
-application.toolbar.show.rotate | boolean | Shows page rotation controls. Default is true.
-application.toolbar.show.pagenav | boolean | Shows page navigation controls, next, previous, etc. Default is true.
-application.toolbar.show.tool | boolean | Hide all toolbars. Default is false.
-application.toolbar.show.annotation | boolean | Shows annotation creation controls. Default is true.
-application.toolbar.show.utility | boolean | Shows utility pane control to show/hide utility pane. Default is true.
-#### Zoom Toolbar Properties
-Property	| Type | Description
-------- | ---- | -----------
-application.zoom.factor.default | number | Float value of default page zoom. Default if 1.0
-application.zoom.range.default | string | Comma separate list of float values of zoom combo box. Default value is 0.05,0.1,0.25,0.5,0.75,1.0,1.5,2.0,3.0,4.0,8.0,16.0,24.0,32.0,64.0
-#### Utility Toolbar Properties
-Property	| Type | Description
-------- | ---- | -----------
-application.toolbar.show.utility | boolean | show utility toolbar and children. Default is true.
-application.toolbar.show.utility.save | boolean | Show the save control, default is true.
-application.toolbar.show.utility.open | boolean | Show the open control, default is true.
-application.toolbar.show.utility.search | boolean | Show the search control, default is true.
-application.toolbar.show.utility.pane | boolean | Show the utility pane control, default is true.
-application.toolbar.show.utility.print  | boolean | Show the print control, default is true.
-#### Tools Toolbar Properties
-Property	| Type | Description
-------- | ---- | -----------
-pplication.toolbar.show.tool | boolean | Show the tools toolbar and children. Default is true.
-application.toolbar.show.annotation | boolean | Show the annotation toolbar and children. Default is true.
-#### Utility Pane Properties
-Property	| Type | Description
-------- | ---- | -----------
-pplication.utilitypane.show.bookmarks | boolean | Show the document outline panel tab, default is true.
-application.utilitypane.show.search | boolean | Show the search panel tab, default is true.
-application.utilitypane.show.annotation | boolean | Show the annotation properties pane, default is true.
-application.utilitypane.show.thumbs | boolean | Show the thumbnail view pane, default is true.
-application.utilitypane.show.layers | boolean | Show the layers view pane, default is true.
-#### Utility Pane Properties
-Property | Type | Description
-------- | ---- | -----------
-application.statusbar | boolean | Show the status bar and child component, default is true.
-application.statusbar.show.statuslabel | boolean | Show the status label, default is true.
-application.statusbar.show.viewmode | boolean | Show the view mode controls, default is true.
+The most commonly used properties are listed below. `ViewerPropertiesManager` defines many more, including annotation colours, search defaults and preference dialog tabs.
+
+#### General
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `application.viewerpreferences.hidemenubar` | boolean | false | Hides the menu bar. |
+| `application.viewerpreferences.hidetoolbar` | boolean | false | Hides the toolbar. |
+| `application.viewerpreferences.fitwindow` | boolean | true | Fits the page to the window width when the document doesn't specify a view. |
+| `application.menuitem.show.keyboard.shortcuts` | boolean | true | Enables menu keyboard shortcuts. |
+| `application.zoom.factor.default` | number | 1.0 | Default page zoom. |
+| `application.zoom.range.default` | string | 0.05,0.1,0.25,0.5,0.75,1.0,1.5,2.0,3.0,4.0,8.0,16.0,24.0,32.0,64.0 | Comma-separated zoom levels for the zoom combo box. |
+
+#### Toolbar
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `application.toolbar.show.utility` | boolean | true | Shows the utility toolbar (open, save, print, search, utility pane). |
+| `application.toolbar.show.utility.open` | boolean | true | Shows the open control. |
+| `application.toolbar.show.utility.save` | boolean | true | Shows the save control. |
+| `application.toolbar.show.utility.print` | boolean | true | Shows the print control. |
+| `application.toolbar.show.utility.search` | boolean | true | Shows the search control. |
+| `application.toolbar.show.utility.upane` | boolean | true | Shows the control that shows or hides the utility pane. |
+| `application.toolbar.show.pagenav` | boolean | true | Shows page navigation: first, previous, next and last. |
+| `application.toolbar.show.zoom` | boolean | true | Shows zoom controls. |
+| `application.toolbar.show.fit` | boolean | true | Shows page fit controls: actual size, fit page and fit width. |
+| `application.toolbar.show.rotate` | boolean | true | Shows page rotation controls. |
+| `application.toolbar.show.fullscreen` | boolean | true | Shows the full screen control. |
+| `application.toolbar.show.tool` | boolean | true | Shows the tools toolbar (select, pan and zoom tools). |
+| `application.toolbar.show.annotation` | boolean | true | Shows the annotation tools. |
+| `application.toolbar.show.forms` | boolean | true | Shows the forms toolbar. |
+| `application.toolbar.show.search` | boolean | true | Shows the quick search field. |
+
+Individual annotation tools can be hidden with the `application.toolbar.annotation.<tool>.enabled` properties, for example `application.toolbar.annotation.ink.enabled`.
+
+#### Utility pane
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `application.utilitypane.hide` | boolean | false | Starts with the utility pane hidden. |
+| `application.utilitypane.show.bookmarks` | boolean | true | Shows the outline tab. |
+| `application.utilitypane.show.thumbs` | boolean | true | Shows the thumbnails tab. |
+| `application.utilitypane.show.search` | boolean | true | Shows the search tab. |
+| `application.utilitypane.show.annotation` | boolean | true | Shows the annotations tab. |
+| `application.utilitypane.show.layers` | boolean | true | Shows the layers tab. |
+| `application.utilitypane.show.attachments` | boolean | true | Shows the attachments tab. |
+| `application.utilitypane.show.signatures` | boolean | true | Shows the signatures tab. |
+
+#### Status bar
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `application.statusbar` | boolean | true | Shows the status bar. |
+| `application.statusbar.show.statuslabel` | boolean | true | Shows the status label. |
+| `application.statusbar.show.viewmode` | boolean | true | Shows the view mode controls. |
 
 ### SwingViewBuilder
-The `org.icepdf.ri.common.SwingViewBuilder` class constructs a set of GUI components which are pre-configured to work with the `org.icepdf.ri.common.SwingController` class to manipulate and reflect the status of view of a rendered PDF document.
 
-The `SwingViewBuilder` methods, `buildViewerFrame` and `buildViewerPanel`, provide the high-level entry points for the GUI construction process, with each constructing complete PDF Viewer user interfaces. In addition, numerous other build... methods are available that construct specific components and subcomponents.
+`org.icepdf.ri.common.SwingViewBuilder` builds the viewer's components, pre-configured to work with `org.icepdf.ri.common.SwingController`. `buildViewerFrame()` and `buildViewerPanel()` build a complete viewer, and many smaller `build...` methods build individual parts. For example, `buildCompleteMenuBar()` returns the full menu bar and `buildFileMenu()` returns just the File menu. Use whichever level suits your application; see the `SwingViewBuilder` JavaDoc for the full list.
 
-See the JavaDoc for the `SwingViewBuilder` class for an overview of the various build... methods.
+To customize the components themselves, you can either:
 
-For example, the `buildCompleteMenubar()` method will construct and return a complete application menu bar, including File, View, Document, Window, and Help menus. The `buildFileMenu()` method will construct and return the File menu, including menu items for Open, Close, Save As, Export, Print, etc. You may use the `SwingViewBuilder` methods at any level that is appropriate for your application to construct the various user interface components that you require.
+1. **Subclass `SwingViewBuilder`** and override the `build...` methods you need to change. For example, override `buildAboutMenuItem()` to show your own About dialog. Your application automatically picks up improvements to the methods you didn't override in future releases.
+2. **Copy `SwingViewBuilder`** into your own class and change it freely. Future changes to the default interface won't affect your application, but you'll need to merge any you want by hand.
 
-If you prefer to customize the GUI components that the `SwingViewBuilder` creates, you will need to adopt one of the following strategies:
+## Annotation Tools
 
-1. Directly modify the `SwingViewBuilder` source code, or copy the `SwingViewBuilder` class into a new class of your own and make required changes to the new class. Using this approach will ensure that any changes or enhancements made to the default Viewer user interface in future versions of icepdf will not impact your application. You will need to integrate any changes you wish to adopt manually.
+icepdf has a rich set of annotation tools, available from the viewer's toolbar and through the core API.
 
-2. Subclass the `SwingViewBuilder` class and override the build... methods that you need to modify. The advantage of this approach is that your application will automatically incorporate any changes or additions to the Viewer user interface provided in subsequent releases of icepdf for those methods that you haven't overridden. For example, if you are satisfied with the default Viewer Component user interface, but need to modify the Help->About menu-item to display a custom About dialog for your application, you would extend the SwingViewBuilder class and override the buildAboutMenuItem() method to return a menu item that displays your custom About dialog. If a future version of icepdf includes additional Tools, such as a Text Selection Tool, your user interface will automatically adopt the new toolbar and menu changes to add support for the new Tool without requiring any manual integration of the new code.
-
-## Digital Signatures
-Digital signatures are an important features in the PDF specification allowing producers to digitally sign PDF content which in turn make is possible to verify if a document has been altered since it was signed.   
-### Validation
-The library supports validating digital signatures as well as viewing certificate details.  A signature annotation can be right clicked to expose a context menu that will launch a signature properties dialog or a certificate properties dialog. 
-### Creation
-The library also support the creation of digital signatures via the Signature Annotation Tool in the main tool bar of the viewer RI.  A user can use the tool to create a signature annotation field.  Once created the annotation's context menu can be used to add a a signature. The document must be exported for the libraries signer to actually sign the document.  The exported document will be digitally signed using the signature previously specified.  It is possible to have more than one signature annotation in the document but they must all use the same certificate.  When a work flow needs a second signature the exported document from signer 1 must be used as the source for the second signature.
-#### PKCS Configuration
-The viewer RI's Preferences Dialog has a Security tab that allows a user to set the configuration path for either a PKCS11 configuration file or PKCS12 Keystore file.  There is also as section to specify a Time Stamp Authority (TSA) URL which will be used to provide a time stamp token during the signing process. 
-#### PKCS12 Keystore setup
-Creating a new self singed signer certificate is a relatively straight forward process. The follow steps will show the steps needs to create a new PKCS12 file that contains a private key and certificate.  
-1. Create a private key and self-signed certificate with this command:
-`openssl req -newkey rsa:2048 -keyout my-private.key -x509 -days 365 -out my-cert.crt`
-2. Create PKCS12 file from the private key and cert with:
-`openssl pkcs12 -inkey my-private.key -in my-cert.crt -export -out my-pkcs12-combo.pfx`
-3. Use the Viewer RI preference dialog Signature tab to point at the my-pkcs12-combo.pfx file created above. 
-
-#### PKCS11 Keystore setup
-PKCS11 keystore is read from a card reader and configuration varies significantly between vendors.  More information on various configuration options can be found here, https://docs.oracle.com/en/java/javase/11/security/pkcs11-reference-guide1.html .  Once configured any signer certificates will be shown in the add signature dialog. 
-
-### Annotation Tools
-Icepdf has a rich set of annotations tools that can be easily accessed from the Viewer RI as well as the core API.  
-#### Markup
-Markup annotations can be created from any highlighted text and double clicking on one will open a popup annotation. 
-#### Redaction
-Allows the redaction of text and image regions by drawing a redaction rectangle over content.  The document must be exported for the redaction bounds to be applied and burned into the content.   All intersecting text is removed from the document and images are re-written with pixels set to black for the intersecting regions. 
-#### Text
-Free text annotations allow the insertion of text on a document as well as custom borders and background colours. 
-#### Shapes
-Square, circle and line annotations can be created using the respective tools. 
+- **Text markup:** highlight, underline and strike out selected text. Double-clicking a markup annotation opens its popup note.
+- **Notes and free text:** sticky notes, and free text boxes with custom borders and background colours.
+- **Shapes and ink:** rectangles, circles, lines, arrows and freehand ink.
+- **Links:** link annotations to pages or URLs.
+- **Redaction:** draw a rectangle over text or images to mark them for redaction. The redactions are applied when the document is exported: intersecting text is removed and the covered areas of images are set to black.
 
 ## Text Selection Key Commands
-Text selection tool supports various key commands to allow for accelerated keyboard based text selection.
-| Action  | Convention  |
-|-------|-----|
-| move caret by char | ←/→  |
-| move caret by line    | ↑/↓  |
-| extend by char   | Shift+←/→   |
-| extend by line | Shift+↑/↓ |
-| move by word | Ctrl+←/→  |
-| extend by word | Ctrl+Shift+←/→ |
-| line start / end | Home / End |
-| extend to line start/end | Shift+Home/End |
-| select all | Ctrl+A |
-| copy selection | Ctrl+C |
+
+| Action | Keys |
+|---|---|
+| Move caret by character / line | ←/→ / ↑/↓ |
+| Extend by character / line | Shift+←/→ / Shift+↑/↓ |
+| Move / extend by word | Ctrl+←/→ / Ctrl+Shift+←/→ |
+| Line start / end | Home / End |
+| Extend to line start / end | Shift+Home / Shift+End |
+| Select all | Ctrl+A |
+| Copy | Ctrl+C |
 
 ## Text Editing
-Icepdf 7.3.0 introduced a new text editing feature which is available when the text selection tool is active and no text is selected.   Right clicking on any text block will expose a context menu with commands for editing a word or a whole line.  Editing PDF text is tricky at best and results will vary significantly depending on how the content stream was written and if the font contains full character set.  The edit dialog will show a warning if the font used does not meet specific criteria.  
 
-Text editing was intended for small edits and corrections and should not be considered a full featured editing tool.  The feature works well on some documents and will produce poor results on other documents. If a line of text has different fonts or font styles then use the edit word feature otherwise some font formatting will be lost.   
+Since icepdf 7.3.0, text can be edited when the text selection tool is active and nothing is selected. Right-click a text block to edit a word or a whole line. The edit dialog warns when the font doesn't contain the characters needed.
 
-## Destinations and Outlines Editing
-Icepdf 7.3.0 introduced the editable outlines and a new insert file menu item that allows the insertion of outlines into a document. 
-### Destinations
-Destinations editing and creation has been part of the core library for some time.  When the annotation selection tool is activated, it is possible to right click on any any page to insert a new named destination. A listing of a documents named destinations can be found in the sub tab of the annotation utility panel.
-### Outlines
-Outlines are editable if the document permission permit. The outline tree nodes can be dragged to change their placement in the tree hierarchy, triple clicking a node allows title editing.  And a context menu allow deletion, editing and adding of outline items.  The edit dialog allows the editing of the outlines destination, allowing the creation of a explicit destination or picking from a name destination.  
+Text editing is intended for small corrections, not general editing. Results depend heavily on how the document's content was written. If a line mixes fonts or styles, edit individual words, or some formatting will be lost.
+
+## Destinations and Outlines
+
+Since icepdf 7.3.0, outlines (bookmarks) can be edited when the document's permissions allow it, and the **Insert > Outline** menu item adds new outline items.
+
+- **Destinations:** with the annotation selection tool active, right-click a page to insert a named destination. A document's named destinations are listed in the annotations tab of the utility pane.
+- **Outlines:** drag nodes to rearrange the tree, triple-click a node to rename it, and use the context menu to add, edit or delete items. The edit dialog sets an item's destination, either explicitly or by choosing a named destination.
+
+## Digital Signatures
+
+### Validation
+
+The viewer validates digital signatures and shows their certificate details. Right-click a signature to open its signature properties or certificate details.
+
+### Signing
+
+1. Use the Signature tool on the toolbar to draw a signature field.
+2. Right-click the field and choose to add a signature.
+3. Export the document. The signature is applied when the exported copy is written.
+
+A document can contain several signature fields, but they must all use the same certificate. For a second signer, use the first signer's exported document as the source.
+
+#### Keystore configuration
+
+The Signatures tab of the Preferences dialog sets the path to a PKCS#12 keystore or a PKCS#11 configuration file, and an optional Time Stamp Authority (TSA) URL used to timestamp signatures. The paths can also be passed on the command line with `-pkcs12path` and `-pkcs11path`.
+
+#### PKCS12 keystore setup
+
+To create a self-signed certificate and keystore for testing:
+
+1. Create a private key and self-signed certificate:
+   `openssl req -newkey rsa:2048 -keyout my-private.key -x509 -days 365 -out my-cert.crt`
+2. Combine them into a PKCS#12 file:
+   `openssl pkcs12 -inkey my-private.key -in my-cert.crt -export -out my-pkcs12-combo.pfx`
+3. Point the Signatures tab of the Preferences dialog at `my-pkcs12-combo.pfx`.
+
+#### PKCS11 keystore setup
+
+PKCS#11 keystores are read from a smart card or hardware token, and configuration varies by vendor. See the [Java PKCS#11 Reference Guide](https://docs.oracle.com/en/java/javase/17/security/pkcs11-reference-guide1.html) for options. Once configured, the device's signing certificates appear in the add signature dialog.
 
 ## Internationalization
-The icepdf Viewer RI provides support for internationalization so that it can easily be adapted (localized) to various languages and regions. Internationalization is implemented using standard Java 2 Internationalization mechanisms.
 
-Preliminary support for Danish, German, Spanish, Finish, French, Italian, Dutch, Norwegian, Portuguese and Swedish. This includes the default menus and toolbars but does not include dialogs and the utility panels. In the future support for dialogs and utility pane is expected.
-
-The icepdf Viewer RI stores language bundles in the package, org.icepdf.ri.resources.
+The viewer uses standard Java resource bundles for its text, stored in `org.icepdf.ri.resources`. Translations are included for Danish, German, Swiss German, Spanish, Finnish, French, Italian, Dutch, Norwegian, Portuguese, Swedish, and Simplified and Traditional Chinese.
 
 ## Callbacks
+
 ### SecurityCallback
-When the Document class encounters a PDF document that is encrypted with Acrobat standard security, it first tries to open the PDF file with an empty password string. If the Document class fails to validate the empty password, the application must have a mechanism to request the password. You can use the `org.icepdf.core.SecurityCallback` interface to do this.
 
-The interface has one method, which is called by the Document class to retrieve a document's password. You can implement the `SecurityCallback` interface in numerous ways to meet the needs of your application. For example, the package` org.icepdf.core.ri.common `contains reference code for the `SecurityCallback` in the class `MyGUISecurityCallback`.
-
-Consider the following code which would allow a user to type in the documents password if needed.
+When a document is encrypted, `Document` first tries an empty password. If that fails, it asks the `org.icepdf.core.SecurityCallback` for one. The viewer's own implementation, `org.icepdf.ri.common.MyGUISecurityCallback`, shows a password dialog. You can supply your own, for example to read the password from the command line:
 
 ```java
-// new document instance
 Document document = new Document();
-// setup a security callback before opening an encrypted document.
-document.setSecurityCallback(new SecurityCallback(){
-    public String requestPassword(Document document) {
-        System.out.println(
-            "This document is Encrypted please type the document password:");
-        String input = "";
-        // get users  password
-        try {
-            BufferedReader stdin =
-                new BufferedReader(new InputStreamReader(System.in));
-            input = stdin.readLine();
-        } catch (IOException e) {}
-        return input;
+document.setSecurityCallback(doc -> {
+    System.out.println("This document is encrypted. Please type the password:");
+    try {
+        return new BufferedReader(new InputStreamReader(System.in)).readLine();
+    } catch (IOException e) {
+        return "";
     }
 });
-// finally open the document
+document.setFile(filePath);
 ```
-The anonymous inner class allows a developer to handle how they want to ask a user for the password. In this case the command line is used, but alternatively a dialog or some other input form could have been use.
 
 ### AnnotationCallback
-Icepdf can optionally be configured to support interacting with link annotations. The Viewer RI and Pilot RI, by default, come configured with their own implementations of the `org.icepdf.core.AnnotationCallback`. They differ only by how they handle external URI Actions. The Viewer RI will load an external URI with the Operating System's default web browser.
 
-Icepdf only supports annotations via the mouse pointer; there is no keyboard support at this time. When the mouse is moved over a portion of a PDF document which is marked as an annotation, the mouse cursor will change into a hand with a pointing finger. When a user clicks on the annotation, Icepdf will draw any effect specified by the selected annotation, but it will not execute the annotation action; it instead passes the selected annotation to the AnnotationCallback. It is up to the AnnotationCallback implementation to process the annotation's actions.
-
-A default implementation of an AnnotationCallback can be found in `org.icepdf.core.ri.common.MyAnnotationCallback`.
-
-The following code snippet shows how to configure the `SwingController` with an `AnnotationCallback` that would allow the user to interact with annotations in a PDF document.
+When a user clicks an annotation such as a link, icepdf draws its effect but doesn't run its action. Instead it passes the annotation to an `org.icepdf.ri.common.views.AnnotationCallback`, which decides what to do. The default implementation, `org.icepdf.ri.common.MyAnnotationCallback`, follows links within the document and opens external URIs in the system's default browser.
 
 ```java
-// build a component controller
 SwingController controller = new SwingController();
-
 SwingViewBuilder factory = new SwingViewBuilder(controller);
-
 JPanel viewerComponentPanel = factory.buildViewerPanel();
 
-// add interactive mouse link annotation support via callback
+// handle link and other annotation actions
 controller.getDocumentViewController().setAnnotationCallback(
-        new org.icepdf.ri.common.MyAnnotationCallback(
-                controller.getDocumentViewController()));
+        new MyAnnotationCallback(controller.getDocumentViewController()));
 
 JFrame applicationFrame = new JFrame();
 applicationFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 applicationFrame.getContentPane().add(viewerComponentPanel);
+applicationFrame.pack();
+applicationFrame.setVisible(true);
 
-// Now that the GUI is all in place, we can try openning a PDF
 controller.openDocument(filePath);
 ```
