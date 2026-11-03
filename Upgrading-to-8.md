@@ -1,5 +1,3 @@
-# Upgrading to 8.0
-
 What to check when moving from 7.x. Most applications that use `Document`, `Page`, rendering, signing and the
 Swing viewer's `SwingController`/`SwingViewBuilder` only need a recompile. 8.0 is a major version because some
 low-level classes changed and a few defaults changed behaviour.

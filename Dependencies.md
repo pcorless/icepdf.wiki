@@ -1,5 +1,3 @@
-# Dependencies
-
 The POMs on Maven Central bring in everything icepdf needs, so most projects only declare `icepdf-core` (and a
 viewer). This page is for builds that assemble the class path by hand, or that want to leave optional parts out.
 

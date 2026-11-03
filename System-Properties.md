@@ -1,5 +1,3 @@
-# System Properties
-
 Every icepdf system property, grouped by area. Properties added or changed in 8.0 are marked **New in 8.0** or
 **Changed in 8.0**. Defaults are the values used when a property is unset.
 

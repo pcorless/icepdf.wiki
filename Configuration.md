@@ -1,5 +1,3 @@
-# Configuration
-
 How to set icepdf up and tune it.
 
 * [Dependencies](./Dependencies): what each jar is for, for class paths assembled by hand.

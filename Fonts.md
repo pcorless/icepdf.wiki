@@ -1,5 +1,3 @@
-# Fonts
-
 How icepdf finds fonts: the fonts embedded in a document first, then system fonts that stand in for fonts a
 document names but doesn't embed.
 

@@ -1,5 +1,3 @@
-# Quick Start
-
 Add icepdf to your build, then pick what you need: render pages to images, pull out text, or show documents in a
 viewer. Each snippet below compiles against 8.0.0 as written.
 
