@@ -1,123 +1,72 @@
-The icepdf jars can be found on maven central for seamless integration into your build tool of choice.
+The icepdf jars are on Maven Central (`com.github.pcorless.icepdf`), so you only need to build icepdf to work on it,
+to run the examples, or to make the distribution bundle. Both Gradle and Maven builds are maintained.
 
-## Maven Build
-Maven can be used to build the ICEpdf core, viewer and example modules. This build does not build the distribution package, the [Gradle](Gradle-Build) build can be used for this if desired. The reactor build order of the maven 
-project looks as follows:
-```
-------------------------------------------------------
- Reactor Build Order:
+## Requirements
+- JDK 17 or later. Gradle toolchains compile core and the Swing viewer for Java 11 and the JavaFX viewer for
+  Java 17.
+- Git, to clone [the repository](https://github.com/pcorless/icepdf). The Gradle wrapper (`./gradlew`) is
+  included; Maven needs a local install.
 
- ICEpdf :: Core :: Core Swing/AWT
- ICEpdf :: Core
- ICEpdf :: Viewer : Swing/AWT Viewer RI
- ICEpdf :: Viewer
- ICEpdf :: Examples :: Annotation :: Callback
- ICEpdf :: Examples :: Annotation :: Creation
- ICEpdf :: Examples :: Annotation
- ICEpdf :: Examples :: Capture :: Listener
- ICEpdf :: Examples :: Capture :: PNG
- ICEpdf :: Examples :: Capture :: Portfolio
- ICEpdf :: Examples :: Capture :: TIFF
- ICEpdf :: Examples :: Capture :: Watermark
- ICEpdf :: Examples :: Capture
- ICEpdf :: Examples :: Component Swing/AWT
- ICEpdf :: Examples :: Extraction :: Images
- ICEpdf :: Examples :: Extraction :: Metadata
- ICEpdf :: Examples :: Extraction :: Text
- ICEpdf :: Examples :: Extraction
- ICEpdf :: Examples :: JavaFx
- ICEpdf :: Examples :: Loading Events
- ICEpdf :: Examples :: Print Services
- ICEpdf :: Examples :: Search :: Highlight
- ICEpdf :: Examples :: Search :: Headless
- ICEpdf :: Examples :: Search
- ICEpdf :: Examples :: Signatures
- ICEpdf :: Examples :: SVG Capture
- ICEpdf :: Examples
- ICEpdf
-```
-From the reactor summary above it can be see then the three main modules are core, viewer and examples. Each can be build individually if desired.
-```
-# core module
-~$ mvn -pl :icepdf-core package
+## Modules
 
-# viewer module, -am insures dependencies are build 
-~$ mvn -pl :icepdf-viewer -am package
-
-# examples module, -am insures dependencies are build 
-~$ mvn -pl :png-capture -am package
-# or with full group id. 
-~$ mvn -pl org.icepdf.os.examples:png-capture -am package
-```
-And of course the whole project hierarchy can be built with:
-```
-# or with full group id. 
-~$ mvn package
-```
-### Versioning and Publishing
-When working with ICEpdf source it common to install compiled core and viewer jars into a local repository. The maven command for install is a as follows:
-```
-# Install icepdf-core.jar in local repository
-~$ mvn -pl :icepdf-core install
-# Install icepdf-viwer.jar in local repository
-~$ mvn -pl :icepdf-viewer install
-```
-Version information is store in the root projects pom.xml and can be updated as needed before installing the jars into a local repository
-
+| Folder | Artifact | What it is |
+|---|---|---|
+| `core/core-awt` | `icepdf-core` | The PDF engine: parsing, rendering, text, annotations, forms, redaction, signing |
+| `core/core-fonts` | `icepdf-fonts` | Optional fonts used when writing annotation and signature appearances |
+| `viewer/viewer-awt` | `icepdf-viewer` | The Swing viewer reference implementation |
+| `viewer/viewer-fx` | `icepdf-viewer-fx` | The JavaFX viewer: the embeddable `PdfView` control and the reference viewer |
+| `examples/*` | (not published) | Small applications, one feature each; see [Usage Examples](./Usage-Examples) |
 
 ## Gradle Build
-Gradle can be used to build the ICEpdf core, viewer and example projects. The project summary is as follows:
 
 ```
-------------------------------------------------------------
-Root project
-------------------------------------------------------------
+# core jar
+~$ ./gradlew :core:core-awt:assemble
 
-Root project 'icepdf'
-+--- Project ':core'
-|    \--- Project ':core:core-awt' - ICEpdf core library jar project
-+--- Project ':examples'
-|    +--- Project ':examples:annotation'
-|    |    +--- Project ':examples:annotation:callback' - aannotation callback example
-|    |    \--- Project ':examples:annotation:creation' - annotation creation example
-|    +--- Project ':examples:capture'
-|    |    +--- Project ':examples:capture:listener' - direcotry listener for auto image capture
-|    |    +--- Project ':examples:capture:png' - pdf to png image example
-|    |    +--- Project ':examples:capture:portfolio' - portfolio pdf to png image example
-|    |    +--- Project ':examples:capture:svg' - pdf to svg example
-|    |    +--- Project ':examples:capture:tiff' - pdf to tiff image example
-|    |    \--- Project ':examples:capture:watermark' - pdf to png image with watermark example
-|    +--- Project ':examples:component' - viewer component example
-|    +--- Project ':examples:extraction'
-|    |    +--- Project ':examples:extraction:image' - document image extraction example
-|    |    +--- Project ':examples:extraction:metadata' - document metadata extraction example
-|    |    \--- Project ':examples:extraction:text' - document text extraction example
-|    +--- Project ':examples:javafx' - javafx SwingNode example
-|    +--- Project ':examples:loadingEvents' - page loading event example
-|    +--- Project ':examples:printservices' - java print services example
-|    +--- Project ':examples:search'
-|    |    +--- Project ':examples:search:component' - search highlight example
-|    |    \--- Project ':examples:search:headless' - headless search highlight example
-|    \--- Project ':examples:signatures' - signature validation example
-\--- Project ':viewer'
-     \--- Project ':viewer:viewer-awt' - ICEpdf viewer reference implementation project
+# the viewers
+~$ ./gradlew :viewer:viewer-awt:assemble
+~$ ./gradlew :viewer:viewer-fx:assemble
+
+# run a viewer from the source tree
+~$ ./gradlew :viewer:viewer-fx:run
+~$ ./gradlew :viewer:viewer-awt:run
+
+# run an example
+~$ ./gradlew :examples:annotation:creation:run
+
+# tests (filter with --tests)
+~$ ./gradlew :core:core-awt:test
+
+# the distribution bundle (jars, sources, licences, readme)
+~$ ./gradlew osDistZip
 ```
-Build the core jar using the following Gradle command
+The bundle is written to `build/distributions/icepdf-<version>.zip`.
+
+On Linux, `packaging/linux/install-desktop.sh` installs a desktop entry and launcher for the JavaFX viewer
+after `./gradlew :viewer:viewer-fx:launcherLibs`, or for the Swing viewer with `--swing`.
+
+## Maven Build
+
 ```
-~$ gradle :core:core-awt:assemble 
+# core
+~$ mvn -pl :icepdf-core package
+
+# a viewer, with the modules it depends on (-am)
+~$ mvn -pl :icepdf-viewer -am package
+~$ mvn -pl :icepdf-viewer-fx -am package
+
+# an example, by artifactId or groupId:artifactId
+~$ mvn -pl :png-capture -am package
+~$ mvn -pl org.icepdf.examples:png-capture -am package
+
+# everything
+~$ mvn package
 ```
-Build the viewer jar using the following Gradle command
+
+### Installing into your local repository
+When you work on icepdf and an application at the same time, install the jars you've changed:
 ```
-~$ gradle :viewer:viewer-awt:assemble 
+~$ mvn -pl :icepdf-core install
+~$ mvn -pl :icepdf-viewer -am install
 ```
-Build the annotation creation example using the following Gradle command
-```
-~$  gradle :examples:annotation:creation:assemble
-```
-Build the distribution zip and tar archives
-```
-# defaultTasks allows for a call to just gradle 
-~$ gradle
-# or one can use the full task list 
-~$ gradle projectReport, sourcesJar, genPomFileForCoreJarPub, genPomFileForViewerJarPub, osDistZip, osDistTar
-```
+The version is set in the root `pom.xml` (and `gradle.properties` for Gradle).

@@ -1,19 +1,15 @@
 ## Dependencies
 The maven central repo poms take care of all the needed dependencies.  However if you are hand crafting the dependencies here is a break down of what does what. 
 
-### Encryption Support 
+### Encryption and Signature Support 
 ```xml
 <dependency>
     <groupId>org.bouncycastle</groupId>
-    <artifactId>bcprov-jdk15on</artifactId>
+    <artifactId>bcprov-jdk18on</artifactId>
 </dependency>
 <dependency>
     <groupId>org.bouncycastle</groupId>
-    <artifactId>bcprov-ext-jdk15on</artifactId>
-</dependency>
-<dependency>
-    <groupId>org.bouncycastle</groupId>
-    <artifactId>bcpkix-jdk15on</artifactId>
+    <artifactId>bcpkix-jdk18on</artifactId>
 </dependency>
 ```
 ### Embedded Font Support
@@ -59,27 +55,28 @@ fontManager.readFontPackage("fonts", Arrays.asList(
                         "NimbusSanL-Bold.pfb"}));
 ```
 
-### TIFF/CCITTFAX Images
-```xml
-<dependency>
-    <groupId>com.twelvemonkeys.imageio</groupId>
-    <artifactId>imageio-tiff</artifactId>
-</dependency>
-```
-### JPEG2000 Images
+### CCITT Fax Images
+Nothing to add: since 8.0, icepdf decodes CCITT fax images itself. TwelveMonkeys ImageIO is no longer a dependency.
+
+### JBIG2 Images
 ```xml
 <dependency>
     <groupId>org.apache.pdfbox</groupId>
     <artifactId>jbig2-imageio</artifactId>
 </dependency>
+```
+### JPEG 2000 Images
+Since 8.0 JPEG 2000 images are decoded by jpx-imageio, a core dependency, so there's nothing to add. If you added
+`com.github.jai-imageio:jai-imageio-jpeg2000` for an earlier version, you can drop it.
+```xml
 <dependency>
-    <groupId>com.github.jai-imageio</groupId>
-    <artifactId>jai-imageio-jpeg2000</artifactId>
+    <groupId>com.github.pcorless</groupId>
+    <artifactId>jpx-imageio</artifactId>
 </dependency>
 ```
 
 ## Embedded Font Support
-ICEpdf 7.0.0 and onward uses the Apache FontBox library and can read all embedded fonts in the PDF specification. Font rendering in ICEpdf 7.0.0 is officially 100% open source and licensed under Apache 2.0. Earlier version of the library depended on a proprietary library that is no longer supported.  
+icepdf 7.0.0 and onward uses the Apache FontBox library and can read all embedded fonts in the PDF specification. Font rendering in icepdf 7.0.0 is officially 100% open source and licensed under Apache 2.0. Earlier version of the library depended on a proprietary library that is no longer supported.  
 
 ## Rendering Options
 The rendering core by default will preserve image quality and draw images as they were intended by the original author. The only exception to this rule will occur if the JVM does not have enough memory to load an image, at which time the rendering core will try to compensate by scaling the image to a smaller size in an attempt to display the image using a smaller memory foot print.
@@ -88,7 +85,7 @@ The imaging core can be configured to scale images. Image scaling in some cases 
 
 ## Summary of Image Scaling Configuration Properties
 
-Image handling in ICEpdf is pluggable via a *reference type* selected at startup. The active type is chosen with `org.icepdf.core.imageReference` and must be set on the JVM **before the first page renders** (the factory reads it in a static initializer). An unknown value logs a warning and falls back to `default`.
+Image handling in icepdf is pluggable via a *reference type* selected at startup. The active type is chosen with `org.icepdf.core.imageReference` and must be set on the JVM **before the first page renders** (the factory reads it in a static initializer). An unknown value logs a warning and falls back to `default`.
 
 ### Image reference type (`org.icepdf.core.imageReference`)
 
@@ -119,6 +116,14 @@ These refine the behaviour of the non-default reference types. Defaults reflect 
 | `org.icepdf.core.imageProxy` | `true` | Decode images on a background thread (proxy). Set `false` to decode inline. |
 | `org.icepdf.core.imageReference.eagerDecode` | `false` | Pre-decode page images ahead of the content parser rather than lazily. |
 
+### Image pool
+
+| Property | Default | Description |
+|----------|--------:|-------------|
+| `org.icepdf.core.views.imagePoolEnabled` | `true` | Enables the weak-reference cache of decoded `BufferedImage`s shared across views. Set `false` to disable pooling entirely. |
+
+> **Note:** `org.icepdf.core.views.imagePoolSize` is **no longer functional**. It survives only in code comments; no code reads it. Remove it from any configuration — it is silently ignored.
+
 ### Image mask scaling (memory-constrained systems)
 
 | Property | Default | Description |
@@ -132,8 +137,10 @@ These refine the behaviour of the non-default reference types. Defaults reflect 
 
 ## System Properties
 
-Many system properties are available for configuring ICEpdf. They can be set programmatically or
-on the command line:
+Many system properties are available for configuring icepdf. They can be set programmatically or
+on the command line. The properties added or changed in 8.0 (threading, memory budgets, mapped files,
+reduced image decode, reading order and more) are on their own page:
+[System properties added or changed in 8.0](./System-Properties-in-8).
 
 ```java
 System.getProperties().put("org.icepdf.core.imageReference", "scaled");
